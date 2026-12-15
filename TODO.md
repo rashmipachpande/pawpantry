@@ -33,12 +33,12 @@ Rule: do not start a phase until the previous gate passes on the live URL (priva
 **Gate D:** ER diagram, wireframes, theme and route/action list reviewed and agreed.
 
 ## Phase 0: Setup
-- [x] Empty folder, `git init`, public GitHub repo (see push step below)
+- [x] Empty folder, `git init`, public GitHub repo → https://github.com/rashmipachpande/pawpantry
 - [x] Commit `PLAN.md`, `CLAUDE.md`, `TODO.md`, `.gitignore`, `.env.example` (fake values)
 - [ ] Create Supabase project; put the pooled and direct connection strings in `.env` and Vercel (needs the user's Supabase account)
 - [x] Get Gemini key (Google AI Studio); tested model listing and one JSON-mode call from a throwaway script; model `gemini-flash-latest`
 - [x] Scaffold Next.js 16 + TypeScript + Tailwind 4 + Prisma 7 (+ Zod, bcryptjs, jose, `@google/genai`, tsx); production build passes
-- [ ] Deploy the empty app to Vercel; set env vars there
+- [x] Deploy the empty app to Vercel (GitHub connected, auto-deploys from `main`) → https://pawpantry-phi.vercel.app (public, HTTP 200); production env vars GEMINI_API_KEY, GEMINI_MODEL, SESSION_SECRET set. DATABASE_URL and DIRECT_URL still to add after Supabase
 
 ## Phase 1: Foundation
 - [ ] Prisma schema from the D1 ER diagram; migrate
