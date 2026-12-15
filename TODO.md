@@ -1,0 +1,107 @@
+# TODO.md: PawPantry task list
+
+Derived from `PawPantry PRD.md`, ordered to match `PLAN.md`. Tick items as they are done.
+Deadline: Fri 18 Dec 2026, 8:00 PM (target push: noon). Demo: Sat 19 Dec 2026.
+Rule: do not start a phase until the previous gate passes on the live URL (private window).
+
+## Phase D: Design (do first)
+
+### D1. Product and data design
+- [x] Confirm the PRD "Decisions this PRD assumes" (INR, DOB-based age, life-stage table, buyers-only reviews, non-stacking discounts, seeded admin, image URLs, Gemini) → `docs/design/11-overview.md` (awaiting your review)
+- [x] Draw the ER diagram for the 10 tables (users, pets, products, product_variants, cart_items, orders, order_items, reviews, review_summaries, subscriptions) with keys, unique constraints and indexes → `docs/design/data_model.md`
+- [x] Define enums: role, pet_type, life_stage, category, order status, subscription status → `docs/design/data_model.md`
+- [x] Write the life-stage config (type x age thresholds) as one file spec → `docs/design/11-overview.md`
+- [x] Write the pricing function spec: line price = variant price minus max(birthday 10%, subscription 5%); money in integer paise → `docs/design/09-place-order.md`
+- [x] Write the place-order transaction as numbered steps (validate, re-check stock, re-price, insert order and items, guarded stock update, subscriptions, clear cart) → `docs/design/09-place-order.md`
+
+### D2. UX and visual design
+- [x] Sitemap and route map with access level per route (public / logged in / owner only / admin) → `docs/design/sitemap_urls.md`
+- [x] Low-fidelity wireframes: Home, Product list (filters + search + sort), Product page (pack selector, subscribe, reviews, "Customers say"), Cart, Checkout, Orders list and detail, Pets, Diet helper, Account, Admin pages → `docs/design/02-wireframes-store.md` to `05-wireframes-admin.md`
+- [x] Pick palette, font set and spacing scale; define Tailwind theme tokens → `docs/design/design_tokens.md`, `design-tokens.css`
+- [x] Design core components: product card (equal-size image, "from price", stock badge, "Good for" tag), pack-size selector, toast, empty / loading / error states, header with cart count → `docs/design/components.md`, `06-ui-states.md`
+- [x] Mobile-width layouts for list, product, cart and checkout → `docs/design/02-wireframes-store.md`, `07-accessibility.md`
+- [x] Decide first-login prompt to add a pet → `docs/design/components.md`
+
+### D3. Technical design
+- [x] Folder layout (app routes, `lib/` for auth, pricing, life-stage, AI; `prisma/`; `logs/`) → `docs/design/10-project-structure.md`
+- [x] Auth design: bcrypt, signed httpOnly cookie, session helper, `requireUser` / `requireAdmin` guards → `docs/design/08-security-policies.md`
+- [x] Server action / API route list for every write, each with its Zod schema and access check → `docs/design/api_spec.md`
+- [x] AI design: prompts, JSON schemas, Zod validation, timeout, fallback, caching in `review_summaries`; review text passed as data only → `docs/design/api_spec.md`
+- [x] Env vars: `DATABASE_URL`, `SESSION_SECRET`, `GEMINI_API_KEY`, `GEMINI_MODEL` (plus `DIRECT_URL` for migrations) → `docs/design/architecture.md`
+- [x] Write `CLAUDE.md` (stack, ground rules, conventions, folder layout) → `CLAUDE.md`
+
+**Gate D:** ER diagram, wireframes, theme and route/action list reviewed and agreed.
+
+## Phase 0: Setup
+- [x] Empty folder, `git init`, public GitHub repo (see push step below)
+- [x] Commit `PLAN.md`, `CLAUDE.md`, `TODO.md`, `.gitignore`, `.env.example` (fake values)
+- [ ] Create Supabase project; put the pooled and direct connection strings in `.env` and Vercel (needs the user's Supabase account)
+- [x] Get Gemini key (Google AI Studio); tested model listing and one JSON-mode call from a throwaway script; model `gemini-flash-latest`
+- [x] Scaffold Next.js 16 + TypeScript + Tailwind 4 + Prisma 7 (+ Zod, bcryptjs, jose, `@google/genai`, tsx); production build passes
+- [ ] Deploy the empty app to Vercel; set env vars there
+
+## Phase 1: Foundation
+- [ ] Prisma schema from the D1 ER diagram; migrate
+- [ ] Seed script, safe to run twice: 30+ products (12 food, 8 toys, 5 grooming, 5 health), 1/3/10 kg variants for food, default variant otherwise, 1 admin, 1 shopper with 2 pets (one birthday this month), a few reviews
+- [ ] F1 Sign up / log in / log out: Zod validation, min 8 chars, bcrypt, duplicate email rejected, one generic wrong-password error, role `user` by default
+- [ ] Session helper and route guards (logged-in pages redirect to `/login`; admin pages blocked)
+- [ ] Base layout: header with cart count, toast system, theme applied
+
+**Gate 1:** sign up and log in work on the live URL.
+
+## Phase 2: Store core
+- [ ] F2 Product list from the database (image, name, pet type, category, "from price", stock status)
+- [ ] F3 Search by name; filters (pet type, life stage, category); price sort; all in URL query; friendly empty result
+- [ ] F4 Product page: pack-size selector changes price and stock; out-of-stock sizes disabled; quantity; add to cart
+- [ ] P2 Pet profiles: add, edit, delete; age from DOB; optional weight; life stage from config
+- [ ] P3 "Good for [pet name]" tags on cards and product page; "Good for my pets" filter
+- [ ] F5 Cart: merge same variant, change quantity, remove, stock check, server-side totals, per-user isolation
+- [ ] F6 Checkout: address form (name, phone, address, city, 6-digit pincode), payment choice, fake pay screen, empty cart blocked
+- [ ] F6 Place-order transaction with guarded stock update and price snapshot; success page with order number
+- [ ] F7 Order history (newest first) and detail page, fetched by order id + user id
+
+**Gate 2:** signup, add pet, "Good for" tags, pack size, checkout, order in history, stock drops (all "Done when" checks except admin).
+
+## Phase 3: Admin and extras
+- [ ] F8 Admin: product list, add/edit product with variants (price, stock), deactivate, view all orders; new product shows in store at once
+- [ ] E1 Server-side role and ownership checks on every protected page and action; try the URLs by hand
+- [ ] E2 Reviews: buyers only, 1-5 stars, one per user per product, editable; average and count
+- [ ] E2 AI "Customers say" at 3+ reviews, regenerated on add/edit, labelled "AI-generated from customer reviews", keeps old summary on failure
+- [ ] E3 AI diet helper: in-stock matching products, grams per day, server validates product ids and pet type, ends with "Check with your vet", fallback if AI is down
+- [ ] E4 Birthday offer: 10% off once per order in the birthday month (Asia/Kolkata), banner and discount line
+- [ ] E5 Subscribe and save: 5% off, `subscriptions` row, account page list with cancel, admin "run due renewals"
+- [ ] E6 Use my location (only if time remains): geolocation, server route, fills city and pincode, error messages
+- [ ] Record discount percentage on each order item; larger discount wins per line
+
+**Gate 3:** admin works and E1 to E3 work on the live URL.
+
+## Phase 4: Ship
+- [ ] Polish: loading / empty / error states, toasts, low-stock and out-of-stock badges, mobile width
+- [ ] P3 extras if time: similar products, admin dashboard cards
+- [ ] Run all 14 tests on the live URL in a private window; record Pass / Fail
+- [ ] Export every Claude Code session to `logs/` with `/export`
+- [ ] Search repo and `logs/` for keys and connection strings; remove any
+- [ ] Write `README.md`: live URL, stack, database, extras, 8-10 tests (include wrong-use), out-of-scope list, no tax/shipping note
+- [ ] Push, confirm on GitHub, recheck the live URL
+
+**Gate 4:** everything pushed before Fri 18 Dec, 8:00 PM (target noon).
+
+## Phase 5: Demo prep
+- [ ] Write the 6-minute script (PRD timings)
+- [ ] Prepare answers: tables and relations, add-to-cart and checkout flow, secrets, wrong-use handling, my choices vs AI's
+- [ ] Keep a notes file of decisions (mine vs the AI's) and one prompt that worked, one that failed
+- [ ] Rehearse once with a timer
+- [ ] Ready: live URL (private window), shopper and admin logins, database viewer, GitHub repo, Vercel dashboard
+- [ ] Test Zoom screen sharing, close extra tabs, notifications off, browser zoomed in
+
+## Cut order if time runs short
+1. E6 location  2. E5 subscriptions  3. E4 birthday offer  4. Polish items
+
+Never cut: F1 to F8, P1 to P5, E1, deployment, README tests.
+
+## Submission checklist
+- [ ] Live URL public, no passcode, works in a private window
+- [ ] Public GitHub repo built from an empty folder
+- [ ] `CLAUDE.md`, `PLAN.md`, `logs/`, `README.md` in repo
+- [ ] No keys, passwords or connection strings in repo or logs
+- [ ] Final push confirmed before Fri 18 Dec, 8:00 PM

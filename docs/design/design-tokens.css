@@ -1,0 +1,57 @@
+/* PawPantry design tokens. Values must match design_tokens.md. */
+:root {
+  /* Colour */
+  --color-brand-50: #fff7ed;
+  --color-brand-600: #c2410c;
+  --color-brand-700: #9a3412;
+  --color-ink-900: #1c1917;
+  --color-ink-600: #57534e;
+  --color-line-200: #e7e5e4;
+  --color-surface: #ffffff;
+  --color-page: #fafaf9;
+  --color-good-50: #f0fdf4;
+  --color-good-600: #15803d;
+  --color-warn-600: #b45309;
+  --color-danger-600: #b91c1c;
+  --color-info-600: #1d4ed8;
+
+  /* Typography (font family set by next/font as --font-inter) */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;   /* 12px */
+  --text-sm: 0.875rem;  /* 14px */
+  --text-base: 1rem;    /* 16px */
+  --text-xl: 1.25rem;   /* 20px */
+  --text-2xl: 1.5rem;   /* 24px */
+  --text-3xl: 2rem;     /* 32px */
+  --text-4xl: 2.5rem;   /* 40px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Shape and depth */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 3px rgb(28 25 23 / 0.08), 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-card-hover: 0 6px 16px rgb(28 25 23 / 0.12);
+
+  /* Layout */
+  --container-max: 1200px;
+  --focus-ring: 2px solid var(--color-brand-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

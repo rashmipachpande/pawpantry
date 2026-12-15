@@ -1,0 +1,32 @@
+# decisions.md
+
+Decision log for PawPantry: what was decided, by whom, and why. Used for the demo question "which parts were your choice and which did the AI write?". New decisions go at the bottom. `AUDIT_LOG.md` records file changes; this file records choices. No secrets here.
+
+"Who": **User** = decided by the builder; **PRD** = fixed by the PRD the builder wrote; **Claude** = proposed by Claude and accepted when the builder approved the draft.
+
+| # | Date | Decision | Alternatives | Who | Why | Where |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 2026-12-15 | Stack: Next.js + TypeScript, Tailwind, PostgreSQL on Supabase, Prisma, Zod, own auth, Gemini, Vercel | Neon for the database | PRD | One project, one URL, real transactions for stock | `architecture.md` |
+| 2 | 2026-12-15 | Money in INR as integer paise; no tax or shipping | Decimal rupees | PRD | Avoids rounding errors; keeps v1 simple | `data_model.md`, `09-place-order.md` |
+| 3 | 2026-12-15 | Pets store date of birth; life stage is derived, not stored | Store life stage on the pet | PRD, Claude (not stored) | Age also powers the birthday offer; life stage stays correct as the pet ages | `data_model.md`, `11-overview.md` |
+| 4 | 2026-12-15 | Senior starts at whole-year age 8 for dogs (7 for "over 7"), likewise for other pets | Treat 7.0 years as senior | Claude, approved by user | Matches the PRD wording "over 7 years" | `11-overview.md` |
+| 5 | 2026-12-15 | Discounts do not stack; larger of birthday 10% or subscription 5% per line | Stack both | PRD | Simple to explain and test | `09-place-order.md` |
+| 6 | 2026-12-15 | Admins are seeded, never created through sign-up | Admin invite flow | PRD | Smaller attack surface | `08-security-policies.md` |
+| 7 | 2026-12-15 | Product images are pasted URLs; no upload or storage service (so no image-storage design file) | Supabase Storage uploads | PRD, user | No storage setup in 2.5 days | `architecture.md` |
+| 8 | 2026-12-15 | Only buyers of a product can review it | Any logged-in user | PRD | Honest reviews | `08-security-policies.md` |
+| 9 | 2026-12-15 | Order status has one value, `placed`, in v1 | Add shipped and delivered | Claude, approved by user | No delivery tracking in scope | `data_model.md` |
+| 10 | 2026-12-15 | Payment methods: card, UPI, cash on delivery (all fake) | Card only | Claude, approved by user | Realistic choice screen; no payment data stored | `09-place-order.md` |
+| 11 | 2026-12-15 | Phone is 10 digits; pincode is 6 digits | Free-text phone | Claude, approved by user | Simple Indian format validation | `09-place-order.md` |
+| 12 | 2026-12-15 | Products are deactivated, never deleted | Hard delete | Claude, approved by user | Keeps order history intact | `data_model.md` |
+| 13 | 2026-12-15 | Renewal orders reuse the subscriber's latest order address | Saved addresses | Claude, approved by user | Multiple saved addresses are out of scope | `11-overview.md` |
+| 14 | 2026-12-15 | Role is read from the database on every request, not stored in the cookie | Role in signed cookie | Claude, approved by user | A role change takes effect at once | `08-security-policies.md` |
+| 15 | 2026-12-15 | Added optional `DIRECT_URL` env var for Prisma migrations | Run migrations on the pooled URL | Claude, approved by user | Pooled connections may not run migrations | `architecture.md` |
+| 16 | 2026-12-15 | Diet helper: server filters candidate products, then re-checks the model's answer against them | Trust the model output | Claude, approved by user | Plan can only contain real, in-stock, matching products | `api_spec.md` |
+| 17 | 2026-12-15 | Reverse-geocoding provider chosen later, in Phase 3 | Choose now | Claude, approved by user | E6 is the first feature to be cut | `api_spec.md` |
+| 18 | 2026-12-15 | Warm orange palette, Inter font | Other palettes | Claude, approved by user | Friendly pet-store feel; high contrast | `design_tokens.md` |
+| 19 | 2026-12-15 | First-login prompt is a dismissible banner; signup redirects to `/pets` with the form open | Modal | Claude, approved by user | The "Good for" tag is the signature feature | `components.md` |
+| 20 | 2026-12-15 | Added `/checkout/success` route; low-stock badge at 5 or fewer; "Good for" tag truncates after 2 names | n/a | Claude, approved by user | PRD names a success page but no route | `sitemap_urls.md`, `components.md` |
+| 21 | 2026-12-15 | Design files live in `docs/design/`, named after the user's screenshot, numbered 01 to 11 without gaps | Keep the screenshot's gaps | User | One home for design; clean numbering | `docs/design/` |
+| 22 | 2026-12-15 | Skipped 13-slot-rules, 15-image-storage and 16-recipe-to-cart from the screenshot | Adapt them | User | They do not match PawPantry | `docs/design/` |
+| 23 | 2026-12-15 | `decisions.md` is in the project root | Inside `docs/` | User | Easy to find; stays outside the design folder | `decisions.md` |
+| 24 | 2026-12-15 | Claude keeps an audit log of every change in `AUDIT_LOG.md` | None | User | Traceability for the demo | `AUDIT_LOG.md`, `CLAUDE.md` |
