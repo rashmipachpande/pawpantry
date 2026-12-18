@@ -84,7 +84,7 @@ Not covered by the script (try by hand): the browser's location permission promp
 
 ## Out of scope (stated up front)
 
-Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, wishlists, multi-language. There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are URLs (no uploads).
+Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, wishlists, multi-language. There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are real openly licensed photos stored in `public/products/` (credits in `docs/image-credits.md`); admins paste an image URL (no uploads).
 
 ## Run it locally
 

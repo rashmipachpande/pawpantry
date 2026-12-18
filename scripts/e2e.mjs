@@ -101,6 +101,7 @@ try {
     await page.fill("#name", "E2E Shopper"); await page.fill("#email", email); await page.fill("#password", "short");
     await page.getByRole("button", { name: "Sign up" }).click();
     await page.getByText(/at least 8 characters/i).first().waitFor();
+    await page.waitForTimeout(1000); // React clears the password box after the failed submit
     await page.fill("#password", password);
     await page.getByRole("button", { name: "Sign up" }).click();
     await page.waitForURL(/\/pets/);
