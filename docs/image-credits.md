@@ -34,3 +34,7 @@ Every product image in `public/products/` is a real photograph from Wikimedia Co
 | Chick Starter Seed Mix | Greenfinch | John Freshney | BY 2.0 | <https://www.flickr.com/photos/139753516@N02/53050931334> |
 | Parrot Fruit & Nut Blend | 28 Parrot checking out the Pomegranates | jeans_Photos | BY 2.0 | <https://www.flickr.com/photos/63479603@N00/54507127145> |
 | Puppy Growth Kibble | Fawn and white Welsh Corgi puppy standing on rear legs and sticking ou | Huoadg5888Minor edits made by Subsidiary account | CC0 | <https://commons.wikimedia.org/wiki/File:Fawn_and_white_Welsh_Corgi_puppy_standing_on_rear_legs_and_sticking_out_the_tongue.jpg> |
+| Dog Dental Chew Sticks | Dog with rawhide chew toy.jpg | Shane Adams | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Dog_with_rawhide_chew_toy.jpg> |
+| Cat Scratching Post | Momma Cat in the cat tree 2 (48763023117).jpg | James St. John | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Momma_Cat_in_the_cat_tree_2_(48763023117).jpg> |
+| Goldfish Pellets | Domestic goldfish swimming in the pond - panoramio.jpg | Jiaqian AirplaneFan | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:Domestic_goldfish_swimming_in_the_pond_-_panoramio.jpg> |
+| Budgie Millet Spray | Budgerigar (Karayil).jpg | Saif-ul Islam Shah 007 | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Budgerigar_(Karayil).jpg> |

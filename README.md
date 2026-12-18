@@ -33,7 +33,7 @@ Ten tables: `users`, `pets`, `products`, `product_variants`, `cart_items`, `orde
 
 ## What is built
 
-**Core features (F1 to F8):** sign up and log in; product list from the database (30 seeded products); search, filters (pet type, life stage, category) and price sort that live in the URL; product page with pack-size selector; cart; checkout with a fake payment; order history and order detail; admin area for products, pack sizes, stock and all orders.
+**Core features (F1 to F8):** sign up and log in; product list from the database (34 seeded products); search, filters (pet type, life stage, category) and price sort that live in the URL; product page with pack-size selector; cart; checkout with a fake payment; order history and order detail; admin area for products, pack sizes, stock and all orders.
 
 **PawPantry rules (P1 to P5):** pet type and life stage on every product; pet profiles with date of birth (life stage is worked out from type and age in one config file, `src/lib/life-stage.ts`); the "Good for" tag and a "Good for my pets" filter; pack sizes; seed data (12 food, 8 toys, 5 grooming, 5 health, safe to run twice with `npm run seed`).
 

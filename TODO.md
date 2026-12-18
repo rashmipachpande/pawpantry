@@ -42,7 +42,7 @@ Rule: do not start a phase until the previous gate passes on the live URL (priva
 
 ## Phase 1: Foundation
 - [x] Prisma schema from the D1 ER diagram; migrate (`prisma/schema.prisma`, migration `init` applied; adds order_no, CHECK constraints, RLS on all tables)
-- [x] Seed script, safe to run twice: 30 products (12 food, 8 toys, 5 grooming, 5 health), 54 variants (food 1/3/10 kg), admin, shopper with 2 pets (Bruno has a birthday this month), 2 reviews on "Adult Dog Chicken & Rice" (`npm run seed`)
+- [x] Seed script, safe to run twice: 34 products (14 food, 9 toys, 5 grooming, 6 health), 62 variants (food 1/3/10 kg), admin, shopper with 2 pets (Bruno has a birthday this month), 2 reviews on "Adult Dog Chicken & Rice" (`npm run seed`)
 - [x] F1 Sign up / log in / log out: Zod validation, min 8 chars, bcrypt, duplicate email rejected, one generic wrong-password error, role `user` forced (tested by hand against the production build)
 - [x] Session helper and route guards (`src/lib/session.ts`, `src/lib/guards.ts`): `requireUserPage`, `requireAdminPage`
 - [x] Base layout: header with cart count, toast provider, theme tokens applied
@@ -54,7 +54,7 @@ Demo logins (throwaway, seeded): admin `admin@pawpantry.test`, shopper `asha@paw
 
 ## Phase 2: Store core
 - [x] F2 Product list from the database (image, name, "from price", stock badges) → `/products`
-- [x] F3 Search by name; filters (pet type, life stage, category); price sort; all in URL query; friendly empty result (no pagination: 30 products fit one page)
+- [x] F3 Search by name; filters (pet type, life stage, category); price sort; all in URL query; friendly empty result (no pagination: 34 products fit one page)
 - [x] F4 Product page with pack-size selector (price and stock change; out-of-stock packs disabled), quantity stepper, subscribe checkbox
 - [x] P2 Pet profiles: add, edit, delete (owner only); age from DOB; optional weight; life stage from `src/lib/life-stage.ts`
 - [x] P3 "Good for [pet name]" tags on cards and product page; "Good for my pets" filter

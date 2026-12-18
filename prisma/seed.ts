@@ -50,6 +50,11 @@ const products: Seed[] = [
   { name: "Bird Vitamin Drops", pet: "bird", stage: "all", cat: "health", price: 309, desc: "Multivitamin drops for drinking water." },
   { name: "Aquarium Water Conditioner", pet: "fish", stage: "all", cat: "health", price: 269, desc: "Removes chlorine and heavy metals from tap water." },
   { name: "Fish Bacteria Starter", pet: "fish", stage: "all", cat: "health", price: 339, desc: "Beneficial bacteria for new tanks." },
+  // Added later: 4 more products so the catalogue is clearly over 30
+  { name: "Goldfish Pellets", pet: "fish", stage: "adult", cat: "food", price: 240, desc: "Sinking pellets for goldfish and other cold-water fish." },
+  { name: "Budgie Millet Spray", pet: "bird", stage: "adult", cat: "food", price: 220, desc: "Natural millet sprays, a favourite treat for small birds." },
+  { name: "Dog Dental Chew Sticks", pet: "dog", stage: "all", cat: "health", price: 299, desc: "Chew sticks that help reduce tartar." },
+  { name: "Cat Scratching Post", pet: "cat", stage: "all", cat: "toys", price: 599, desc: "Sisal-wrapped post that protects your furniture." },
 ];
 
 async function main() {

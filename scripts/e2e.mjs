@@ -60,12 +60,12 @@ try {
     const t = await page.locator("nav[aria-label='Shop by pet']").innerText();
     if (/Fishs/.test(t) || !/Fish/.test(t)) throw new Error(t);
   });
-  await step("Product list shows 30 products and every image loads", async () => {
+  await step("Product list shows 34 products and every image loads", async () => {
     await page.goto(BASE + "/products");
     await page.getByRole("heading", { name: /Products/ }).waitFor();
     await page.waitForLoadState("networkidle");
     const n = await page.locator("a[href^='/products/']").count();
-    if (n !== 30) throw new Error(`expected 30 cards, got ${n}`);
+    if (n !== 34) throw new Error(`expected 34 cards, got ${n}`);
     const broken = await page.$$eval("main img", (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt));
     if (broken.length) throw new Error("broken images: " + broken.join(", "));
     await shot("02-products");
