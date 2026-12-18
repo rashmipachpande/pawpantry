@@ -36,4 +36,4 @@ Decision log for PawPantry: what was decided, by whom, and why. Used for the dem
 | 28 | 2026-12-18 | Reverse geocoding uses OpenStreetMap Nominatim, server-side, with a generic User-Agent | Paid geocoder | Claude | Free, no key; low demo volume; coordinates not stored | `src/app/api/geocode/route.ts` |
 | 29 | 2026-12-18 | Birthday discount and subscription rows were built in Phase 2 with checkout | Wait for Phase 3 | Claude | Same pricing and transaction code | `src/actions/orders.ts` |
 | 30 | 2026-12-18 | Row-level security on all tables with no policies | Leave Supabase API open | Claude, after user shared the publishable key | The key could otherwise read `users` including password hashes | `prisma/migrations/*_init/migration.sql` |
-
+| 31 | 2026-12-18 | No global `loading.tsx` skeleton; loading feedback is on buttons and the AI helper | Root skeleton page | Claude, after a failed live test | A root loading boundary made redirects and not-found return HTTP 200; correct status codes matter for the access tests | `docs/design/06-ui-states.md` (skeleton rows are not built) |
