@@ -7,7 +7,7 @@ const schema = z.object({
   items: z.array(z.object({
     productId: z.string(),
     variantLabel: z.string(),
-    gramsPerDay: z.coerce.number().int().min(10).max(2000),
+    gramsPerDay: z.coerce.number().min(0.5).max(2000).transform((g) => Math.round(g * 10) / 10), // fish and birds eat only a few grams
     reason: z.string().min(3).max(160),
   })).min(1).max(4),
 });
