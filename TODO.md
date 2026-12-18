@@ -48,22 +48,25 @@ Rule: do not start a phase until the previous gate passes on the live URL (priva
 - [x] Base layout: header with cart count, toast provider, theme tokens applied
 - [x] Pure logic written and checked with 11 assertions: life stage, Good-for match, pricing (`src/lib/*.ts`)
 
-**Gate 1:** sign up and log in work on the live URL (check after the push below).
+**Gate 1: PASSED** on https://pawpantry-phi.vercel.app (login ok, wrong password and unknown email give the same generic error).
 
 Demo logins (throwaway, seeded): admin `admin@pawpantry.test`, shopper `asha@pawpantry.test`.
 
 ## Phase 2: Store core
-- [ ] F2 Product list from the database (image, name, pet type, category, "from price", stock status)
-- [ ] F3 Search by name; filters (pet type, life stage, category); price sort; all in URL query; friendly empty result
-- [ ] F4 Product page: pack-size selector changes price and stock; out-of-stock sizes disabled; quantity; add to cart
-- [ ] P2 Pet profiles: add, edit, delete; age from DOB; optional weight; life stage from config
-- [ ] P3 "Good for [pet name]" tags on cards and product page; "Good for my pets" filter
-- [ ] F5 Cart: merge same variant, change quantity, remove, stock check, server-side totals, per-user isolation
-- [ ] F6 Checkout: address form (name, phone, address, city, 6-digit pincode), payment choice, fake pay screen, empty cart blocked
-- [ ] F6 Place-order transaction with guarded stock update and price snapshot; success page with order number
-- [ ] F7 Order history (newest first) and detail page, fetched by order id + user id
+- [x] F2 Product list from the database (image, name, "from price", stock badges) → `/products`
+- [x] F3 Search by name; filters (pet type, life stage, category); price sort; all in URL query; friendly empty result (no pagination: 30 products fit one page)
+- [x] F4 Product page with pack-size selector (price and stock change; out-of-stock packs disabled), quantity stepper, subscribe checkbox
+- [x] P2 Pet profiles: add, edit, delete (owner only); age from DOB; optional weight; life stage from `src/lib/life-stage.ts`
+- [x] P3 "Good for [pet name]" tags on cards and product page; "Good for my pets" filter
+- [x] F5 Cart in `cart_items`: merge same variant, change quantity, remove, stock checks, server-side totals, per-user isolation
+- [x] F6 Checkout: address form, payment choice with demo-payment note, empty cart blocked; place-order transaction (order, items, guarded stock update, subscriptions, clear cart); success page with order number
+- [x] F7 Order history and order detail, fetched by order id + user id
+- [x] E4 Birthday 10% (done early, inside pricing and checkout) and the subscription row creation for E5 at checkout
+- [x] Home page: hero, shop by pet, featured products, add-a-pet banner
 
-**Gate 2:** signup, add pet, "Good for" tags, pack size, checkout, order in history, stock drops (all "Done when" checks except admin).
+Checked by script against a local production build: logged-out redirects, empty cart blocked, quantity above stock rejected, bad pincode rejected, browser-sent prices ignored, order placed with DB price and 10% birthday discount, stock 25 to 24, cart cleared, another user gets 404 for the order and success page.
+
+**Gate 2:** check on the live URL after the push (sign up, add pet, tags, pack size, checkout, order in history, stock drops).
 
 ## Phase 3: Admin and extras
 - [ ] F8 Admin: product list, add/edit product with variants (price, stock), deactivate, view all orders; new product shows in store at once

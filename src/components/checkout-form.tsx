@@ -1,0 +1,41 @@
+"use client";
+import { useActionState } from "react";
+import { placeOrder } from "@/actions/orders";
+import type { FormState } from "@/actions/auth";
+
+export function CheckoutForm({ defaultName }: { defaultName: string }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(placeOrder, undefined);
+  const err = (k: string) => state?.fieldErrors?.[k];
+  const input = "w-full rounded-control border border-line-200 bg-white px-3 py-2";
+  const field = (name: string, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <div>
+      <label htmlFor={name} className="mb-1 block text-sm font-medium">{label}</label>
+      <input id={name} name={name} required className={input} aria-invalid={!!err(name)} {...extra} />
+      {err(name) && <p className="mt-1 text-sm text-danger-600">{err(name)}</p>}
+    </div>
+  );
+  return (
+    <form action={action} className="space-y-3">
+      <h2 className="text-lg font-bold">Delivery address</h2>
+      {field("shipName", "Full name", { defaultValue: defaultName, autoComplete: "name" })}
+      {field("phone", "Phone (10 digits)", { inputMode: "numeric", maxLength: 10, autoComplete: "tel" })}
+      {field("addressLine", "Address", { autoComplete: "street-address" })}
+      <div className="grid grid-cols-2 gap-3">
+        {field("city", "City", { autoComplete: "address-level2" })}
+        {field("pincode", "Pincode (6 digits)", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code" })}
+      </div>
+      <fieldset className="pt-2">
+        <legend className="mb-1 text-lg font-bold">Payment</legend>
+        {[["card", "Card"], ["upi", "UPI"], ["cod", "Cash on delivery"]].map(([v, l]) => (
+          <label key={v} className="mr-4 inline-flex items-center gap-2"><input type="radio" name="paymentMethod" value={v} defaultChecked={v === "card"} /> {l}</label>
+        ))}
+        {err("paymentMethod") && <p className="mt-1 text-sm text-danger-600">{err("paymentMethod")}</p>}
+        <p className="mt-2 rounded-control bg-brand-50 p-3 text-sm text-ink-600">Demo payment: no card details are collected and no money moves.</p>
+      </fieldset>
+      {state?.error && <p role="alert" className="rounded-control bg-red-50 p-3 text-sm text-danger-600">{state.error}</p>}
+      <button disabled={pending} className="w-full rounded-control bg-brand-600 px-4 py-3 font-medium text-white hover:bg-brand-700 disabled:opacity-60">
+        {pending ? "Placing your order..." : "Pay and place order"}
+      </button>
+    </form>
+  );
+}
