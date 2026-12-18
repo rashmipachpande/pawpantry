@@ -16,9 +16,9 @@ Every product image in `public/products/` is a real photograph from Wikimedia Co
 | Catnip Mouse Set | Tabby Cat with Toy Mouse.jpg | TudorTulok | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:Tabby_Cat_with_Toy_Mouse.jpg> |
 | Foraging Bell Toy | Agapornis personatus -pet in cage with toys-8a.jpg | Mike Fernwood from Santa Cruz, California, United States | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Agapornis_personatus_-pet_in_cage_with_toys-8a.jpg> |
 | Aquarium Castle Ornament | Aquarium Decoration.JPG | Ranjithsiji | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Aquarium_Decoration.JPG> |
-| Floating Fish Ball | Koi carp in the pond at the foot of St Lawrence Jewry church - geograp | Robert Lamb | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Koi_carp_in_the_pond_at_the_foot_of_St_Lawrence_Jewry_church_-_geograph.org.uk_-_4585934.jpg> |
+| Floating Fish Ball | Bicolored goldfish (Carassius auratus) swimming in Lucknow Zoo Aquariu | Gkm563 | CC0 | <https://commons.wikimedia.org/wiki/File:Bicolored_goldfish_(Carassius_auratus)_swimming_in_Lucknow_Zoo_Aquarium_01.jpg> |
 | Oatmeal Dog Shampoo | MWD Spa Day (9568393).jpg | U.S. Army photo by Sgt. 1st Class Tanisha Karn | Public domain | <https://commons.wikimedia.org/wiki/File:MWD_Spa_Day_(9568393).jpg> |
-| Cat Deshedding Comb | Licking cat.jpg | Rene Dana from Düsseldorf, Germany | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Licking_cat.jpg> |
+| Cat Deshedding Comb | Brushing a female cat's hair - panoramio.jpg | Jiaqian AirplaneFan | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:Brushing_a_female_cat%27s_hair_-_panoramio.jpg> |
 | Cat Paw Wipes | Cat paw (cloudzilla).jpg | cloudzilla | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Cat_paw_(cloudzilla).jpg> |
 | Cat Hairball Remedy | Tabby cat licking.jpg | RussianA | CC BY 3.0 | <https://commons.wikimedia.org/wiki/File:Tabby_cat_licking.jpg> |
 | Bird Vitamin Drops | Budgerigar (Melopsittacus undulatus) -4.jpg | Alana Elliott | CC BY 2.0 | <https://commons.wikimedia.org/wiki/File:Budgerigar_(Melopsittacus_undulatus)_-4.jpg> |
@@ -28,7 +28,7 @@ Every product image in `public/products/` is a real photograph from Wikimedia Co
 | Fish Bacteria Starter | Live planted aquarium with neocaridina shrimp.jpg | Snehayan | CC BY 4.0 | <https://commons.wikimedia.org/wiki/File:Live_planted_aquarium_with_neocaridina_shrimp.jpg> |
 | Tropical Fish Flakes | Guppy with Platy2.jpg | Gourami Watcher | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:Guppy_with_Platy2.jpg> |
 | Flea & Tick Drops for Dogs | Dog resting on the grass.jpg | Joselodos | CC0 | <https://commons.wikimedia.org/wiki/File:Dog_resting_on_the_grass.jpg> |
-| Adult Dog Chicken & Rice | We Both Like Kibbles | cogdogblog | CC0 1.0 | <https://www.flickr.com/photos/37996646802@N01/52831289399> |
+| Adult Dog Chicken & Rice | Kibbles How Others See Me.jpg | carterse | CC BY-SA 2.0 | <https://commons.wikimedia.org/wiki/File:Kibbles_How_Others_See_Me.jpg> |
 | Adult Cat Salmon Mix | Cat portrait | solarisgirl | BY-SA 2.0 | <https://www.flickr.com/photos/7252160@N04/33533092025> |
 | Kitten Tuna Bites | IMGP6763 | mattbuck4950 | BY-SA 2.0 | <https://www.flickr.com/photos/23136508@N00/51946277387> |
 | Chick Starter Seed Mix | Greenfinch | John Freshney | BY 2.0 | <https://www.flickr.com/photos/139753516@N02/53050931334> |
