@@ -36,7 +36,7 @@ Rule: do not start a phase until the previous gate passes on the live URL (priva
 - [x] Empty folder, `git init`, public GitHub repo → https://github.com/rashmipachpande/pawpantry
 - [x] Commit `PLAN.md`, `CLAUDE.md`, `TODO.md`, `.gitignore`, `.env.example` (fake values)
 - [x] Create Supabase project; pooled (6543) and session-pooler (5432) strings in `.env` and Vercel production; connection tested
-- [x] Get Gemini key (Google AI Studio); tested model listing and one JSON-mode call from a throwaway script; model `gemini-flash-latest`
+- [x] Get Gemini key (Google AI Studio); tested model listing and one JSON-mode call from a throwaway script; model later changed to `gemini-3.1-flash-lite` (the first choice took 32 s per call)
 - [x] Scaffold Next.js 16 + TypeScript + Tailwind 4 + Prisma 7 (+ Zod, bcryptjs, jose, `@google/genai`, tsx); production build passes
 - [x] Deploy the empty app to Vercel (GitHub connected, auto-deploys from `main`) → https://pawpantry-phi.vercel.app (public, HTTP 200); production env vars GEMINI_API_KEY, GEMINI_MODEL, SESSION_SECRET set. DATABASE_URL and DIRECT_URL added too
 
