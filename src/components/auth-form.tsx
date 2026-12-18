@@ -9,7 +9,7 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
   const field = (name: string, label: string, type = "text", auto?: string) => (
     <div>
       <label htmlFor={name} className="mb-1 block text-sm font-medium">{label}</label>
-      <input id={name} name={name} type={type} required autoComplete={auto} aria-invalid={!!err(name)} aria-describedby={err(name) ? `${name}-err` : undefined}
+      <input id={name} name={name} type={type} required defaultValue={type === "password" ? undefined : state?.values?.[name]} autoComplete={auto} aria-invalid={!!err(name)} aria-describedby={err(name) ? `${name}-err` : undefined}
         className="w-full rounded-control border border-line-200 bg-white px-3 py-2" />
       {err(name) && <p id={`${name}-err`} className="mt-1 text-sm text-danger-600">{err(name)}</p>}
     </div>

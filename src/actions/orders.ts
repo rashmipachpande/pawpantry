@@ -7,6 +7,7 @@ import { checkoutSchema } from "@/lib/validation/shop";
 import { currentMonthIST, nowIST, addOneMonth } from "@/lib/dates";
 import { priceOrder } from "@/lib/pricing";
 import type { FormState } from "./auth";
+import { echo } from "@/lib/form-values";
 
 class OrderError extends Error {}
 
@@ -20,7 +21,7 @@ export async function placeOrder(_: FormState, form: FormData): Promise<FormStat
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.message;
-    return { fieldErrors };
+    return { fieldErrors, values: echo(form, ["shipName", "phone", "addressLine", "city", "pincode", "paymentMethod"]) };
   }
   const f = parsed.data;
 
@@ -70,9 +71,10 @@ export async function placeOrder(_: FormState, form: FormData): Promise<FormStat
       return order.id;
     });
   } catch (e) {
-    if (e instanceof OrderError) return { error: e.message };
+    const values = echo(form, ["shipName", "phone", "addressLine", "city", "pincode", "paymentMethod"]);
+    if (e instanceof OrderError) return { error: e.message, values };
     console.error("placeOrder failed", e instanceof Error ? e.message : e);
-    return { error: "We could not place your order. Please try again." };
+    return { error: "We could not place your order. Please try again.", values };
   }
   revalidatePath("/", "layout");
   redirect(`/checkout/success?order=${orderId}`);

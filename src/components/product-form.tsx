@@ -12,6 +12,7 @@ export function ProductForm({ product }: { product?: P }) {
   const [variants, setVariants] = useState<V[]>(product?.variants ?? [{ label: "Default", price: "", stock: "0" }]);
   const [category, setCategory] = useState(product?.category ?? "");
   const err = (k: string) => state?.fieldErrors?.[k];
+  const val = (k: string, d?: string) => state?.values?.[k] ?? d ?? "";
   const E = (k: string) => err(k) && <p className="mt-1 text-sm text-danger-600">{err(k)}</p>;
   const input = "w-full rounded-control border border-line-200 bg-white px-3 py-2";
   const lab = "mb-1 block text-sm font-medium";
@@ -19,19 +20,19 @@ export function ProductForm({ product }: { product?: P }) {
   return (
     <form action={action} className="max-w-2xl space-y-4">
       {product?.id && <input type="hidden" name="id" value={product.id} />}
-      <div><label className={lab} htmlFor="name">Name</label><input id="name" name="name" required defaultValue={product?.name} className={input} />{E("name")}</div>
-      <div><label className={lab} htmlFor="description">Description</label><textarea id="description" name="description" required rows={3} defaultValue={product?.description} className={input} />{E("description")}</div>
+      <div><label className={lab} htmlFor="name">Name</label><input id="name" name="name" required defaultValue={val("name", product?.name)} className={input} />{E("name")}</div>
+      <div><label className={lab} htmlFor="description">Description</label><textarea id="description" name="description" required rows={3} defaultValue={val("description", product?.description)} className={input} />{E("description")}</div>
       <div className="grid gap-4 sm:grid-cols-3">
-        <div><label className={lab} htmlFor="petType">Pet type</label><select id="petType" name="petType" required defaultValue={product?.petType ?? ""} className={input}><option value="" disabled>Choose...</option>{["dog", "cat", "bird", "fish"].map((x) => <option key={x}>{x}</option>)}</select>{E("petType")}</div>
-        <div><label className={lab} htmlFor="lifeStage">Life stage</label><select id="lifeStage" name="lifeStage" required defaultValue={product?.lifeStage ?? ""} className={input}><option value="" disabled>Choose...</option>{["young", "adult", "senior", "all"].map((x) => <option key={x}>{x}</option>)}</select>{E("lifeStage")}</div>
+        <div><label className={lab} htmlFor="petType">Pet type</label><select id="petType" name="petType" required defaultValue={val("petType", product?.petType)} className={input}><option value="" disabled>Choose...</option>{["dog", "cat", "bird", "fish"].map((x) => <option key={x}>{x}</option>)}</select>{E("petType")}</div>
+        <div><label className={lab} htmlFor="lifeStage">Life stage</label><select id="lifeStage" name="lifeStage" required defaultValue={val("lifeStage", product?.lifeStage)} className={input}><option value="" disabled>Choose...</option>{["young", "adult", "senior", "all"].map((x) => <option key={x}>{x}</option>)}</select>{E("lifeStage")}</div>
         <div><label className={lab} htmlFor="category">Category</label>
           <select id="category" name="category" required value={category} onChange={(e) => {
             const c = e.target.value; setCategory(c);
             if (!product?.id && c === "food" && variants.length === 1 && !variants[0].price) setVariants([{ label: "1 kg", price: "", stock: "0" }, { label: "3 kg", price: "", stock: "0" }, { label: "10 kg", price: "", stock: "0" }]);
           }} className={input}><option value="" disabled>Choose...</option>{["food", "toys", "grooming", "health"].map((x) => <option key={x}>{x}</option>)}</select>{E("category")}</div>
       </div>
-      <div><label className={lab} htmlFor="imageUrl">Image URL</label><input id="imageUrl" name="imageUrl" type="url" required defaultValue={product?.imageUrl} placeholder="https://..." className={input} />{E("imageUrl")}</div>
-      <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={product?.isActive ?? true} /> Active (visible in the store)</label>
+      <div><label className={lab} htmlFor="imageUrl">Image URL</label><input id="imageUrl" name="imageUrl" type="url" required defaultValue={val("imageUrl", product?.imageUrl)} placeholder="https://..." className={input} />{E("imageUrl")}</div>
+      <label className="flex items-center gap-2"><input type="checkbox" name="isActive" defaultChecked={state?.values ? state.values.isActive === "on" : (product?.isActive ?? true)} /> Active (visible in the store)</label>
       <fieldset className="space-y-2">
         <legend className="text-sm font-medium">Pack sizes (price in rupees)</legend>
         {variants.map((v, i) => (

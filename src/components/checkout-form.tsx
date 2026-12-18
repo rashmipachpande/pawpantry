@@ -8,6 +8,7 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
   const err = (k: string) => state?.fieldErrors?.[k];
   const [city, setCity] = useState("");
   const [pincode, setPincode] = useState("");
+  const kept = (k: string, d?: string) => state?.values?.[k] ?? d;
   const [locMsg, setLocMsg] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
   function useMyLocation() {
@@ -39,9 +40,9 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
   return (
     <form action={action} className="space-y-3">
       <h2 className="text-lg font-bold">Delivery address</h2>
-      {field("shipName", "Full name", { defaultValue: defaultName, autoComplete: "name" })}
-      {field("phone", "Phone (10 digits)", { inputMode: "numeric", maxLength: 10, autoComplete: "tel" })}
-      {field("addressLine", "Address", { autoComplete: "street-address" })}
+      {field("shipName", "Full name", { defaultValue: kept("shipName", defaultName), autoComplete: "name" })}
+      {field("phone", "Phone (10 digits)", { inputMode: "numeric", maxLength: 10, autoComplete: "tel", defaultValue: kept("phone") })}
+      {field("addressLine", "Address", { autoComplete: "street-address", defaultValue: kept("addressLine") })}
       <div className="grid grid-cols-2 gap-3">
         {field("city", "City", { autoComplete: "address-level2", value: city, onChange: (e) => setCity(e.target.value) })}
         {field("pincode", "Pincode (6 digits)", { inputMode: "numeric", maxLength: 6, autoComplete: "postal-code", value: pincode, onChange: (e) => setPincode(e.target.value) })}
@@ -51,7 +52,7 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
       <fieldset className="pt-2">
         <legend className="mb-1 text-lg font-bold">Payment</legend>
         {[["card", "Card"], ["upi", "UPI"], ["cod", "Cash on delivery"]].map(([v, l]) => (
-          <label key={v} className="mr-4 inline-flex items-center gap-2"><input type="radio" name="paymentMethod" value={v} defaultChecked={v === "card"} /> {l}</label>
+          <label key={v} className="mr-4 inline-flex items-center gap-2"><input type="radio" name="paymentMethod" value={v} defaultChecked={v === (kept("paymentMethod") ?? "card")} /> {l}</label>
         ))}
         {err("paymentMethod") && <p className="mt-1 text-sm text-danger-600">{err("paymentMethod")}</p>}
         <p className="mt-2 rounded-control bg-brand-50 p-3 text-sm text-ink-600">Demo payment: no card details are collected and no money moves.</p>

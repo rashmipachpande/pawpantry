@@ -8,6 +8,7 @@ import { uuid } from "@/lib/validation/shop";
 import { addOneMonth, currentMonthIST, nowIST } from "@/lib/dates";
 import { priceOrder } from "@/lib/pricing";
 import type { FormState } from "./auth";
+import { echo } from "@/lib/form-values";
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
   // Role is re-checked here: hiding the admin pages is never enough.
@@ -25,7 +26,7 @@ export async function saveProduct(_: FormState, form: FormData): Promise<FormSta
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const i of parsed.error.issues) fieldErrors[String(i.path[0])] ??= i.message;
-    return { fieldErrors, error: Object.keys(fieldErrors).length ? "Please fix the highlighted fields" : undefined };
+    return { fieldErrors, error: Object.keys(fieldErrors).length ? "Please fix the highlighted fields" : undefined, values: { ...echo(form, ["name", "description", "petType", "lifeStage", "category", "imageUrl"]), isActive: form.get("isActive") === "on" ? "on" : "" } };
   }
   const { id, variants, ...p } = parsed.data;
   const base = { name: p.name, description: p.description, petType: p.petType, lifeStage: p.lifeStage, category: p.category, imageUrl: p.imageUrl, isActive: p.isActive };
