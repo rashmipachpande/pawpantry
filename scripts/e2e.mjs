@@ -154,7 +154,7 @@ try {
     for (let i = 0; i < 40 && (await page.locator("span[aria-live='polite']").innerText()) !== "1"; i++) await page.getByRole("button", { name: "Decrease" }).click();
     await page.getByRole("button", { name: "Add to cart" }).click();
     await page.getByText("Added to cart").waitFor();
-    await page.getByRole("link", { name: /Cart \(1\)/ }).waitFor();
+    await page.getByRole("link", { name: /Cart, 1 items/ }).waitFor();
   });
   await step("Add a subscription item (Rope Tug Toy, repeat monthly) to the cart", async () => {
     await page.goto(BASE + "/products?q=Rope Tug");
@@ -162,14 +162,14 @@ try {
     await page.getByLabel(/Repeat every month and save 5%/).check();
     await page.getByRole("button", { name: "Add to cart" }).click();
     await page.getByText("Added to cart").waitFor();
-    await page.getByRole("link", { name: /Cart \(2\)/ }).waitFor();
+    await page.getByRole("link", { name: /Cart, 2 items/ }).waitFor();
   });
   await step("Cart shows the birthday banner, 10% off, correct totals, and quantity/remove controls work", async () => {
     await page.goto(BASE + "/cart");
     await page.getByRole("heading", { name: /Your cart \(2 items\)/ }).waitFor();
     await page.getByText(new RegExp(`Birthday month for ${petName}`)).waitFor();
     await page.getByText("Discount", { exact: true }).waitFor();
-    const total = money(await page.locator("text=Total").locator("..").innerText());
+    const total = money(await page.locator("p", { has: page.locator("span", { hasText: /^Total$/ }) }).innerText());
     if (!total) throw new Error("no total");
     await shot("07-cart");
     // increase then remove the toy line
