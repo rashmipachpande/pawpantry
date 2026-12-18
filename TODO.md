@@ -86,7 +86,7 @@ Checked by scripts against a local production build: logged-out and shopper bloc
 ## Phase 4: Ship
 - [x] Polish: error state with Retry, friendly not-found page, button loading states, toasts, low-stock and out-of-stock badges, empty states, security headers. Not built: skeleton loading page (it broke redirect and 404 status codes; see decisions.md #31). Mobile width: layouts use responsive Tailwind classes but have NOT been checked by eye on a phone
 - [x] Run the full test list on the live URL: all 14 PRD tests passed (25 checks, `scripts/live-test.cjs`); results are in the README
-- [ ] Export every Claude Code session to `logs/` with `/export` (needs the user: it is a command only they can run)
+- [x] Session log in `logs/claude-code-session-2026-12-15-to-18.md`: built from the saved transcript (Claude cannot run `/export` itself), reasoning omitted, tool output truncated, secrets redacted and scanned. The session continues after the export, so run `/export` yourself at the very end for the official file, scan it, then add it to `logs/`
 - [x] Search repo, git history and working tree for keys and connection strings: none found. **Before pushing `logs/`, scan again: this chat contains a pasted Gemini key and database password**
 - [x] Write `README.md`: live URL, stack, database, extras, tests with Pass/Fail, out-of-scope list, no tax/shipping note
 - [x] Push; confirmed deploy live and tests rerun on the live URL

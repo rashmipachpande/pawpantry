@@ -106,4 +106,4 @@ npm run dev
 | `decisions.md` | Every decision, who made it and why |
 | `AUDIT_LOG.md` | Log of every change made by Claude |
 | `docs/design/` | Design: data model, wireframes, business rules, API spec, tokens |
-| `logs/` | Exported Claude Code sessions |
+| `logs/` | Claude Code session log (converted from the saved transcript, secrets redacted) |
