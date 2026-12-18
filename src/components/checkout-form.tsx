@@ -38,7 +38,8 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
     </div>
   );
   return (
-    <form action={action} className="space-y-3">
+    <form action={action} className="space-y-4">
+      <div className="space-y-3 rounded-card border border-line-200 bg-surface p-4 shadow-card">
       <h2 className="text-lg font-bold">Delivery address</h2>
       {field("shipName", "Full name", { defaultValue: kept("shipName", defaultName), autoComplete: "name" })}
       {field("phone", "Phone (10 digits)", { inputMode: "numeric", maxLength: 10, autoComplete: "tel", defaultValue: kept("phone") })}
@@ -49,7 +50,8 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
       </div>
       <button type="button" onClick={useMyLocation} disabled={locating} className="rounded-control border border-brand-600 px-3 py-1.5 text-sm font-medium text-brand-600 disabled:opacity-60">{locating ? "Finding you..." : "📍 Use my location"}</button>
       {locMsg && <p role="status" className="text-sm text-ink-600">{locMsg}</p>}
-      <fieldset className="pt-2">
+      </div>
+      <fieldset className="rounded-card border border-line-200 bg-surface p-4 shadow-card">
         <legend className="mb-1 text-lg font-bold">Payment</legend>
         {[["card", "Card"], ["upi", "UPI"], ["cod", "Cash on delivery"]].map(([v, l]) => (
           <label key={v} className="mr-4 inline-flex items-center gap-2"><input type="radio" name="paymentMethod" value={v} defaultChecked={v === (kept("paymentMethod") ?? "card")} /> {l}</label>

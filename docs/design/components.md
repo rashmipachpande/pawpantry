@@ -31,3 +31,5 @@ After a successful login or signup, if the user has no pets, show a dismissible 
 
 ## Added 18 Dec 2026
 Header with pet switcher chips (`aria-pressed`), Saved and Cart links, theme toggle; `PetMascot` (floating SVG pet, smiles and twirls on hover, tap or focus); `FavoriteButton` (heart, optimistic); `ImageZoom` (hover lens, click to enlarge, Esc closes); "Why this fits" disclosure; "You may also like" row; `AskProduct` box; `OrderTimeline`; `AdvanceStatusButton` (admin); `ReorderButton`; admin 7-day SVG chart.
+
+Pet face avatar (emoji in a green circle) on My pets, Diet plan and Account; checkout steps bar and sticky summary; two-column auth card.

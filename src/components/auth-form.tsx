@@ -15,7 +15,13 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
     </div>
   );
   return (
-    <form action={action} className="mx-auto w-full max-w-sm space-y-4 rounded-card border border-line-200 bg-surface p-6 shadow-card">
+    <div className="mx-auto grid w-full max-w-3xl overflow-hidden rounded-card border border-line-200 shadow-card md:grid-cols-[1fr_1.1fr]">
+    <aside aria-hidden className="hidden flex-col items-center justify-center gap-3 bg-topbar p-8 text-center text-white md:flex">
+      <span className="text-6xl">🐾</span>
+      <p className="text-xl font-bold">PawPantry</p>
+      <p className="text-sm text-white/80">{mode === "login" ? "Log in to see what suits your pet." : "Add your pet and see what is good for them."}</p>
+    </aside>
+    <form action={action} className="w-full space-y-4 bg-surface p-6">
       <h1 className="text-2xl font-bold">{mode === "login" ? "Log in" : "Create your account"}</h1>
       {mode === "signup" && field("name", "Name", "text", "name")}
       {field("email", "Email", "email", "email")}
@@ -30,5 +36,6 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
         {mode === "login" ? <>New here? <Link className="text-brand-600 underline" href="/signup">Create an account</Link></> : <>Already registered? <Link className="text-brand-600 underline" href="/login">Log in</Link></>}
       </p>
     </form>
+    </div>
   );
 }

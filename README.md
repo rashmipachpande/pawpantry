@@ -48,7 +48,7 @@ Ten tables: `users`, `pets`, `products`, `product_variants`, `cart_items`, `orde
 | E5 | Subscribe and save: 5% off, subscriptions listed on the account page with cancel, and an admin "run due renewals" button |
 | E6 | "Use my location" on checkout fills city and pincode (OpenStreetMap lookup), still editable |
 
-**Redesign and 10 extras (added 18 Dec 2026, look and layout only for the brief features):** the store uses the "Pet-First" design (mockup B in `docs/design/mockups/`): dark-green top bar, a pet switcher (remembered), a "Shopping for [pet]" banner and a floating animated pet character that smiles and twirls on hover or tap. Brief features and the six ideas behave as before. Added:
+**Redesign and 10 extras (added 18 Dec 2026, look and layout only for the brief features):** the store uses the "Pet-First" design (mockup B in `docs/design/mockups/`): dark-green top bar, a pet switcher (remembered), a "Shopping for [pet]" banner and a floating animated pet character that smiles and twirls on hover or tap. Checkout, My pets, Diet plan, Account, Log in and Sign up were also re-laid out in the same style (cards, steps bar, pet faces). Brief features and the six ideas behave as before. Added:
 
 | # | Extra |
 | --- | --- |

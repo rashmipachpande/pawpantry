@@ -16,8 +16,8 @@ export default async function DietPage({ params }: { params: Promise<{ id: strin
   return (
     <div className="space-y-4">
       <p><Link href="/pets" className="text-brand-600 underline">← My pets</Link></p>
-      <h1 className="text-2xl font-bold">Diet plan for {pet.name}</h1>
-      <p className="capitalize text-ink-600">{pet.petType} · {ageInYears(pet.birthDate)} yr · {lifeStage(pet.petType, pet.birthDate)}{pet.weightKg ? ` · ${pet.weightKg.toString()} kg` : ""}</p>
+      <div className="flex items-center gap-3 rounded-card border border-line-200 bg-surface p-4 shadow-card"><span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-3xl">{({ dog: "🐶", cat: "🐱", bird: "🦜", fish: "🐠" } as Record<string, string>)[pet.petType]}</span><div><h1 className="text-2xl font-bold">Diet plan for {pet.name}</h1>
+      <p className="capitalize text-ink-600">{pet.petType} · {ageInYears(pet.birthDate)} yr · {lifeStage(pet.petType, pet.birthDate)}{pet.weightKg ? ` · ${pet.weightKg.toString()} kg` : ""}</p></div></div>
       <DietHelper petId={pet.id} petName={pet.name} />
     </div>
   );
