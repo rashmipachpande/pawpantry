@@ -9,5 +9,12 @@ Open any `.html` file in a browser (double-click, or right-click in VS Code and 
 | `C-fresh-market.html` | Grocery style: colour category tiles, dense grid, sticky filters |
 | `D-editorial-minimal.html` | Black and white, serif headings, huge photos, one accent |
 | `E-playful-pop.html` | Pastel blocks, sticker tags, thick outlines, dark-mode toggle |
+| `F-pet-superstore.html` | Big blue superstore: huge search, shop-by-pet tiles, repeat-and-save badges, filter sidebar |
+| `G-natural-boutique.html` | Sage green and cream boutique, serif headings, feeding guide on product page |
+| `H-vet-trusted.html` | Teal clinical look: life-stage selector, dog-weight feeding table, vet reminder on diet plans |
+| `I-life-stage-journey.html` | Home organised as Puppy / Adult / Senior columns with Bruno's stage highlighted |
+| `J-mobile-app-style.html` | App-style phone frames with bottom tab bar (Home, Shop, Pets, Cart, Me) |
 
-All five keep every brief feature and the 10 approved extras (zoom, why-it-fits, cart progress, stock labels, dark mode, admin stats, AI ask box, pet-aware home, reorder, order timeline). Only look and layout differ.
+Mockups F to J also include a "My pets" screen (life stage and AI diet plan).
+
+All ten keep every brief feature and the 10 approved extras (zoom, why-it-fits, cart progress, stock labels, dark mode, admin stats, AI ask box, pet-aware home, reorder, order timeline). Only look and layout differ.
