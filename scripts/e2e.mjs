@@ -144,6 +144,21 @@ try {
     await page.getByRole("button", { name: /^10 kg/ }).waitFor();
     if (!(await page.getByRole("button", { name: /^10 kg/ }).isDisabled())) throw new Error("sold-out pack is not disabled");
   });
+  await step("Extras 1, 2, 4: photo zoom opens and closes; 'Why this fits'; 'You may also like' shows in-stock items only", async () => {
+    await page.goto(BASE + "/products?q=Adult Dog Chicken"); await page.locator("a[href^='/products/']").first().click();
+    await page.getByTestId("image-zoom").click();
+    await page.getByTestId("image-zoom-dialog").waitFor();
+    await page.keyboard.press("Escape"); await page.getByTestId("image-zoom-dialog").waitFor({ state: "detached" });
+    await page.getByTestId("why-fits").locator("summary").click();
+    await page.getByText(new RegExp(`${petName} is a .*dog`)).waitFor();
+    const like = page.getByTestId("you-may-like");
+    await like.waitFor();
+    const n = await like.locator("a[href^='/products/']").count();
+    if (n < 1 || n > 4) throw new Error("you-may-like count " + n);
+    if (await like.getByText("Out of stock").count()) throw new Error("sold-out item in you-may-like");
+    if (await like.getByText("Adult Dog Chicken & Rice").count()) throw new Error("product lists itself");
+    await shot("06b-product-extras");
+  });
   await step("Add to cart: more than stock is rejected with a message; valid add shows a toast and the header count", async () => {
     await page.goto(BASE + "/products?q=Adult Dog Chicken");
     await page.locator("a[href^='/products/']").first().click();

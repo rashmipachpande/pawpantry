@@ -45,7 +45,7 @@ export function AddToCart({ variants, loggedIn, loginNext }: { variants: V[]; lo
         <span className="text-2xl font-bold">{formatPaise(price)}</span>
         {sub && <span className="text-sm text-ink-600 line-through">{formatPaise(v.pricePaise)}</span>}
         <span className={`text-sm ${out ? "text-danger-600" : v.stock <= 5 ? "text-warn-600" : "text-good-600"}`}>
-          {out ? "Out of stock" : v.stock <= 5 ? `Low stock (${v.stock} left)` : "In stock"}
+          {out ? "Out of stock · back soon" : v.stock <= 5 ? `Low stock · only ${v.stock} left` : "In stock"}
         </span>
       </div>
       {!out && (
