@@ -107,8 +107,8 @@ Checked by scripts against a local production build: logged-out and shopper bloc
 Never cut: F1 to F8, P1 to P5, E1, deployment, README tests.
 
 ## Submission checklist
-- [ ] Live URL public, no passcode, works in a private window
-- [ ] Public GitHub repo built from an empty folder
-- [ ] `CLAUDE.md`, `PLAN.md`, `logs/`, `README.md` in repo
-- [ ] No keys, passwords or connection strings in repo or logs
+- [x] Live URL public, no passcode, works in a private window
+- [x] Public GitHub repo built from an empty folder
+- [x] `CLAUDE.md`, `PLAN.md`, `logs/`, `README.md` in repo
+- [x] No keys, passwords or connection strings in repo or logs
 - [ ] Final push confirmed before Fri 18 Dec, 8:00 PM
