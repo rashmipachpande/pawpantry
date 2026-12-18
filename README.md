@@ -59,9 +59,9 @@ Discounts never stack: for each order line the larger of the birthday (10%) and 
 - AI keys stay in server environment variables. Review text is passed to the model as data, never as instructions, and every AI answer is validated before it is stored or shown. If the AI is down the store still works.
 - No secrets are in the repository; `.env` is git-ignored and `.env.example` holds fake values.
 
-## Tests (run by hand on the live URL, then repeated as a script)
+## Tests (run as a script against the live URL)
 
-All 14 tests in the PRD were run against https://pawpantry-phi.vercel.app and passed (25 individual checks, script in [`scripts/live-test.cjs`](scripts/live-test.cjs)). The most important ten, including the wrong-use cases:
+All 14 tests in the PRD were run against https://pawpantry-phi.vercel.app by a script (`scripts/live-test.cjs`) that logs in, uses the real add-to-cart, review and diet-helper actions and posts the real forms: 25 checks, all passed. The builder still re-checks them by hand in a private window before the demo. The most important ten, including the wrong-use cases:
 
 | # | Type | Test | Expected | Result |
 | --- | --- | --- | --- | --- |
