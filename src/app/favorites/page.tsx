@@ -4,7 +4,7 @@ import { requireUserPage } from "@/lib/guards";
 import { matchingPets } from "@/lib/good-for";
 import { ProductCard } from "@/components/product-card";
 
-export const metadata = { title: "Saved items | PawPantry" };
+export const metadata = { title: "Wishlist | PawPantry" };
 
 export default async function FavoritesPage() {
   const user = await requireUserPage("/favorites");
@@ -12,7 +12,7 @@ export default async function FavoritesPage() {
     db.favorite.findMany({
       where: { userId: user.id, product: { isActive: true } },
       orderBy: { createdAt: "desc" },
-      include: { product: { include: { variants: { select: { pricePaise: true, stock: true } } } } },
+      include: { product: { include: { variants: { select: { id: true, label: true, pricePaise: true, stock: true }, orderBy: { pricePaise: "asc" } } } } },
     }),
     db.pet.findMany({ where: { userId: user.id } }),
   ]);
@@ -22,14 +22,15 @@ export default async function FavoritesPage() {
     totalStock: r.variants.reduce((s, v) => s + v.stock, 0),
     goodFor: matchingPets(r, pets).map((p) => p.name),
     saved: true,
+    variants: r.variants.map((v) => ({ id: v.id, label: v.label, pricePaise: v.pricePaise, stock: v.stock })),
   }));
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Saved items <span className="text-ink-600">({items.length})</span></h1>
+      <h1 className="text-2xl font-bold">Wishlist <span className="text-ink-600">({items.length})</span></h1>
       {items.length === 0 ? (
         <div className="rounded-card border border-line-200 bg-surface p-8 text-center text-ink-600">
-          <p className="text-lg">Nothing saved yet.</p>
-          <p className="mt-1">Tap the ♡ on any product to keep it here.</p>
+          <p className="text-lg">Your wishlist is empty.</p>
+          <p className="mt-1">Tap the ♡ on any product to add it to your wishlist.</p>
           <Link href="/products" className="mt-4 inline-block rounded-control bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700">Browse products</Link>
         </div>
       ) : (

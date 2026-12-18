@@ -19,12 +19,12 @@ export function FavoriteButton({ productId, name, saved, loggedIn, className = "
       const r = await toggleFavorite(productId);
       if (!r.ok) { setOn(!next); toast("error", r.error); return; }
       setOn(!!r.data?.saved);
-      toast("success", r.data?.saved ? `Saved ${name}` : `Removed ${name} from saved items`);
+      toast("success", r.data?.saved ? `Added ${name} to wishlist` : `Removed ${name} from wishlist`);
     });
   }
   return (
     <button type="button" onClick={click} disabled={pending} aria-pressed={on} data-testid="favorite-button"
-      aria-label={on ? `Remove ${name} from saved items` : `Save ${name} to saved items`}
+      aria-label={on ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
       className={`grid h-9 w-9 place-items-center rounded-full border border-line-200 bg-surface/95 text-lg shadow-card hover:scale-110 disabled:opacity-60 ${on ? "text-danger-600" : "text-ink-600"} ${className}`}>
       <span aria-hidden>{on ? "♥" : "♡"}</span>
     </button>

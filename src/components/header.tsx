@@ -3,10 +3,8 @@ import { db } from "@/lib/db";
 import { getCurrentUser } from "@/lib/guards";
 import { getPetsAndSelected } from "@/lib/selected-pet";
 import { logout } from "@/actions/auth";
-import { selectPet } from "@/actions/pets";
+import { PetSwitcher } from "./pet-selection";
 import { ThemeToggle } from "./theme-toggle";
-
-const EMOJI = { dog: "🐶", cat: "🐱", bird: "🦜", fish: "🐠" } as const;
 
 export async function Header() {
   const user = await getCurrentUser();
@@ -24,33 +22,14 @@ export async function Header() {
       <div className="bg-topbar text-white">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
           <Link href="/" className="text-xl font-bold text-white">🐾 PawPantry</Link>
-          {ps && ps.pets.length > 0 && (
-            <nav aria-label="Choose your pet" className="flex flex-wrap items-center gap-1.5" data-testid="pet-switcher">
-              {ps.pets.map((p) => {
-                const on = p.id === ps.selected?.id;
-                return (
-                  <form key={p.id} action={selectPet}>
-                    <input type="hidden" name="petId" value={p.id} />
-                    <button
-                      aria-pressed={on}
-                      title={on ? `Shopping for ${p.name}` : `Switch to ${p.name}`}
-                      className={`flex items-center gap-1.5 rounded-full py-1 pl-1.5 pr-3 text-sm ${on ? "bg-surface font-bold text-brand-700" : "bg-white/15 text-white hover:bg-white/25"}`}
-                    >
-                      <span aria-hidden className="grid h-6 w-6 place-items-center rounded-full bg-brand-100 text-sm">{EMOJI[p.petType]}</span>{p.name}
-                    </button>
-                  </form>
-                );
-              })}
-              <Link href="/pets" className="rounded-full bg-white/15 px-3 py-1 text-sm hover:bg-white/25" aria-label="Add a pet">＋ Add pet</Link>
-            </nav>
-          )}
+          {ps && ps.pets.length > 0 && <PetSwitcher />}
           <form action="/products" method="get" role="search" className="ml-auto hidden md:block">
             <input name="q" aria-label="Search products" placeholder="Search products" className="w-52 rounded-full bg-white/15 px-4 py-1.5 text-sm text-white placeholder:text-white/70" />
           </form>
           <div className="ml-auto flex flex-wrap items-center gap-1 text-sm md:ml-0">
             {user ? (
               <>
-                <Link className={top} href="/favorites" aria-label={`Saved items, ${favCount}`}>♥ Saved{favCount > 0 ? ` (${favCount})` : ""}</Link>
+                <Link className={top} href="/favorites" aria-label={`Wishlist, ${favCount}`}>♥ Wishlist{favCount > 0 ? ` (${favCount})` : ""}</Link>
                 <Link className={`${top} font-medium`} href="/cart" aria-label={`Cart, ${cartCount} items`}>Cart ({cartCount})</Link>
                 <Link className={top} href="/account">{user.name.split(" ")[0]}</Link>
                 <form action={logout}><button className={top}>Log out</button></form>

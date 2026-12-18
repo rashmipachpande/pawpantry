@@ -24,4 +24,4 @@ Source: PRD "Pages and routes", E1. Query parameters for the product list are in
 
 Login redirects keep the destination (`/login?next=/cart`) and return the user there after login.
 
-| `/favorites` | Saved items (Favourites) | Logged-in users | Redirect to `/login?next=/favorites` |
+| `/favorites` | Wishlist | Logged-in users | Redirect to `/login?next=/favorites` |

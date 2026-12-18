@@ -32,7 +32,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
       ...(stage ? { lifeStage: { in: [stage, "all"] } } : {}),
       ...(category ? { category } : {}),
     },
-    include: { variants: { select: { pricePaise: true, stock: true } } },
+    include: { variants: { select: { id: true, label: true, pricePaise: true, stock: true }, orderBy: { pricePaise: "asc" } } },
     orderBy: { name: "asc" },
   });
 
@@ -42,6 +42,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: SP 
     totalStock: r.variants.reduce((s, v) => s + v.stock, 0),
     goodFor: matchingPets(r, pets).map((p) => p.name),
     saved: saved.has(r.id),
+    variants: r.variants.map((v) => ({ id: v.id, label: v.label, pricePaise: v.pricePaise, stock: v.stock })),
   }));
   if (mineOnly) items = items.filter((i) => i.goodFor.length > 0);
   if (sort === "price_asc") items.sort((a, b) => a.fromPaise - b.fromPaise);

@@ -18,12 +18,13 @@ export default async function Home() {
   const selected = ps?.selected ?? null;
   const [saved, rows] = await Promise.all([
     savedProductIds(user?.id),
-    db.product.findMany({ where: { isActive: true }, include: { variants: { select: { pricePaise: true, stock: true } } }, orderBy: { createdAt: "asc" }, take: 60 }),
+    db.product.findMany({ where: { isActive: true }, include: { variants: { select: { id: true, label: true, pricePaise: true, stock: true }, orderBy: { pricePaise: "asc" } } }, orderBy: { createdAt: "asc" }, take: 60 }),
   ]);
   const card = (r: (typeof rows)[number]) => ({
     id: r.id, name: r.name, petType: r.petType, category: r.category, imageUrl: r.imageUrl,
     fromPaise: Math.min(...r.variants.map((v) => v.pricePaise)), totalStock: r.variants.reduce((s, v) => s + v.stock, 0),
     goodFor: matchingPets(r, pets).map((p) => p.name), saved: saved.has(r.id),
+    variants: r.variants.map((v) => ({ id: v.id, label: v.label, pricePaise: v.pricePaise, stock: v.stock })),
   });
   // Featured: food first, spread across pet types
   const featured = ["dog", "cat", "bird", "fish"].flatMap((t) => rows.filter((r) => r.petType === t && r.category === "food").slice(1, 2)).map(card);

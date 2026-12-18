@@ -314,6 +314,7 @@ try {
     await page.getByRole("button", { name: "Save pet" }).click();
     await page.getByText("Bubble", { exact: true }).first().waitFor();
     await page.locator("li", { hasText: "Bubble" }).getByRole("link", { name: "Diet plan" }).click();
+    await page.waitForTimeout(9000); // the diet helper has an 8 s cooldown per user between requests
     await page.getByRole("button", { name: /Generate plan for Bubble/ }).click();
     await page.getByRole("columnheader", { name: "Grams per day" }).waitFor({ timeout: 30000 });
     await page.getByText("Check with your vet.").waitFor();

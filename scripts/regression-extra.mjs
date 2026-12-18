@@ -47,12 +47,12 @@ await step("R6 Pet character smiles and twirls on hover and on tap", async () =>
 await step("R7 Character is on every main page (products, cart, orders, pets, account)", async () => {
   for (const p of ["/products", "/cart", "/orders", "/pets", "/account"]) { await page.goto(BASE + p); await page.getByTestId("pet-mascot").waitFor({ timeout: 15000 }); }
 });
-await step("R8 Favourites: save a product, see it on /favorites, count in header, remove it", async () => {
+await step("R8 Wishlist: add a product, see it on /favorites, count in header, remove it", async () => {
   await page.goto(BASE + "/products"); const btn = page.getByTestId("favorite-button").first();
-  await btn.click(); await page.getByText(/^Saved /).first().waitFor();
-  await page.goto(BASE + "/favorites"); await page.getByRole("heading", { name: /Saved items \(1\)/ }).waitFor();
+  await btn.click(); await page.getByText(/to wishlist/).first().waitFor();
+  await page.goto(BASE + "/favorites"); await page.getByRole("heading", { name: /Wishlist \(1\)/ }).waitFor();
   await page.getByTestId("favorite-button").first().click(); await page.waitForTimeout(1500);
-  await page.reload(); await page.getByRole("heading", { name: /Saved items \(0\)/ }).waitFor();
+  await page.reload(); await page.getByRole("heading", { name: /Wishlist \(0\)/ }).waitFor();
 });
 await step("R9 Favourites are private: Asha's saved product is not visible to another user", async () => {
   const pid = (await db.query("select id from products where is_active limit 1")).rows[0].id;
@@ -61,7 +61,7 @@ await step("R9 Favourites are private: Asha's saved product is not visible to an
   const c2 = await browser.newContext(); const p2 = await c2.newPage();
   await p2.goto(BASE + "/login"); await p2.fill("#email", "ravi@pawpantry.test"); await p2.fill("#password", "Review@12345");
   await p2.getByRole("button", { name: "Log in" }).click(); await p2.waitForURL(BASE + "/");
-  await p2.goto(BASE + "/favorites"); await p2.getByRole("heading", { name: /Saved items \(0\)/ }).waitFor();
+  await p2.goto(BASE + "/favorites"); await p2.getByRole("heading", { name: /Wishlist \(0\)/ }).waitFor();
   await c2.close(); await db.query("delete from favorites where user_id=$1", [asha]);
 });
 await step("R10 Dark mode toggle changes the theme and persists across pages", async () => {
@@ -77,13 +77,24 @@ await step("R11 Product page extras: low-stock or sold-out label wording is pres
 await step("R12 Normal shopper cannot open /admin/orders (order status buttons are admin only)", async () => {
   const r = await page.goto(BASE + "/admin/orders"); if (r.status() !== 404) throw new Error("status " + r.status());
 });
-await step("R13 Account page has avatar, My orders and Saved items shortcuts", async () => {
+await step("R13 Account page has avatar, My orders and Wishlist shortcuts", async () => {
   await page.goto(BASE + "/account"); await page.getByRole("navigation", { name: "Account shortcuts" }).waitFor();
 });
 await step("R14 Login page shows two-column card; signup page loads", async () => {
   const c3 = await browser.newContext(); const p3 = await c3.newPage();
   await p3.goto(BASE + "/login"); await p3.getByRole("heading", { name: "Log in" }).waitFor();
   await p3.goto(BASE + "/signup"); await p3.getByRole("heading", { name: "Create your account" }).waitFor(); await c3.close();
+});
+
+await step("R15 Product list: every card has a pack picker, minus/plus and Add to cart; adding puts the item in the cart", async () => {
+  await page.goto(BASE + "/products");
+  const cards = await page.getByTestId("card-cart").count(); const total = await page.getByTestId("favorite-button").count();
+  if (cards < total - 1) throw new Error(`cart controls on ${cards} of ${total} cards`);
+  const first = page.getByTestId("card-cart").first();
+  await first.getByRole("button", { name: /Increase quantity/ }).click();
+  await first.getByTestId("card-add").click(); await page.getByText(/Added .* to cart/).first().waitFor();
+  await page.goto(BASE + "/cart"); await page.getByRole("heading", { name: /Your cart \(/ }).waitFor();
+  await page.getByRole("button", { name: "Remove" }).first().click(); await page.waitForTimeout(1500);
 });
 
 await db.end(); await browser.close();

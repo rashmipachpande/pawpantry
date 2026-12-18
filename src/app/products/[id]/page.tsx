@@ -76,7 +76,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <p className="mb-3 text-sm text-ink-600">Similar {product.petType} {product.category} items that are in stock.</p>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {similar.map((p) => (
-              <ProductCard key={p.id} loggedIn={!!user} p={{ saved: savedIds.has(p.id), id: p.id, name: p.name, petType: p.petType, category: p.category, imageUrl: p.imageUrl,
+              <ProductCard key={p.id} showCart={false} loggedIn={!!user} p={{ saved: savedIds.has(p.id), id: p.id, name: p.name, petType: p.petType, category: p.category, imageUrl: p.imageUrl,
                 fromPaise: Math.min(...p.variants.map((v) => v.pricePaise)), totalStock: p.variants.reduce((a, v) => a + v.stock, 0),
                 goodFor: matchingPets(p, pets).map((x) => x.name) }} />
             ))}

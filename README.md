@@ -52,6 +52,7 @@ Ten tables: `users`, `pets`, `products`, `product_variants`, `cart_items`, `orde
 
 | # | Extra |
 | --- | --- |
+| X0 | Every product card in the list has a pack picker, − quantity + and Add to cart (the product page has the same) |
 | X1 | Product photo zoom (hover or tap) and a "You may also like" row (similar, in stock) |
 | X2 | "Why this fits" explanation next to the Good-for tag |
 | X3 | Cart message: the saving applied, or a tip to repeat monthly for 5% off |
@@ -62,7 +63,7 @@ Ten tables: `users`, `pets`, `products`, `product_variants`, `cart_items`, `orde
 | X8 | Home shows "Picked for [selected pet]" |
 | X9 | "Order again" on an order (skips sold-out packs and says so) |
 | X10 | Order timeline Placed > Packed > Shipped; admin moves it one step at a time |
-| Fav | Favourites / Saved items: heart on cards and product page, `/favorites` page (approved exception to the "no wishlist" rule) |
+| Wishlist | Wishlist: heart on cards and product page, `/favorites` page (the Wishlist) (approved exception to the "no wishlist" rule) |
 
 Discounts never stack: for each order line the larger of the birthday (10%) and subscription (5%) discount applies, and the percentage is stored on the order item.
 
@@ -102,7 +103,7 @@ Not covered by the script (try by hand): the browser's location permission promp
 
 ## Out of scope (stated up front)
 
-Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, multi-language (Favourites / Saved items were added later at the user's request). There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are real openly licensed photos stored in `public/products/` (credits in `docs/image-credits.md`); admins paste an image URL (no uploads).
+Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, multi-language (Wishlist were added later at the user's request). There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are real openly licensed photos stored in `public/products/` (credits in `docs/image-credits.md`); admins paste an image URL (no uploads).
 
 ## Run it locally
 

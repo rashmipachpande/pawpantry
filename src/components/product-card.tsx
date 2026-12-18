@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { formatPaise } from "@/lib/money";
 import { FavoriteButton } from "./favorite-button";
+import { CardAddToCart, type CardVariant } from "./card-add-to-cart";
 
 export type CardProduct = {
   id: string; name: string; petType: string; category: string; imageUrl: string;
-  fromPaise: number; totalStock: number; goodFor: string[]; saved?: boolean;
+  fromPaise: number; totalStock: number; goodFor: string[]; saved?: boolean; variants?: CardVariant[];
 };
 
-export function ProductCard({ p, loggedIn = false }: { p: CardProduct; loggedIn?: boolean }) {
+export function ProductCard({ p, loggedIn = false, showCart = true }: { p: CardProduct; loggedIn?: boolean; showCart?: boolean }) {
   const out = p.totalStock === 0;
   const low = !out && p.totalStock <= 5;
   const shown = p.goodFor.slice(0, 2).join(", ") + (p.goodFor.length > 2 ? ` +${p.goodFor.length - 2}` : "");
@@ -28,6 +29,7 @@ export function ProductCard({ p, loggedIn = false }: { p: CardProduct; loggedIn?
           </div>
         </div>
       </Link>
+      {showCart && p.variants && <CardAddToCart name={p.name} variants={p.variants} loggedIn={loggedIn} />}
     </div>
   );
 }
