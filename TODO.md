@@ -66,7 +66,7 @@ Demo logins (throwaway, seeded): admin `admin@pawpantry.test`, shopper `asha@paw
 
 Checked by script against a local production build: logged-out redirects, empty cart blocked, quantity above stock rejected, bad pincode rejected, browser-sent prices ignored, order placed with DB price and 10% birthday discount, stock 25 to 24, cart cleared, another user gets 404 for the order and success page.
 
-**Gate 2:** check on the live URL after the push (sign up, add pet, tags, pack size, checkout, order in history, stock drops).
+**Gate 2: PASSED** on the live URL (tags, pack sizes, add to cart, checkout, order in history, stock drops).
 
 ## Phase 3: Admin and extras
 - [x] F8 Admin (`/admin`, `/admin/products`, new/edit with pack sizes, activate/deactivate, `/admin/orders`); a new product appears in the store at once
@@ -81,26 +81,25 @@ Checked by script against a local production build: logged-out redirects, empty 
 
 Checked by scripts against a local production build: logged-out and shopper blocked from all admin pages; shopper replaying `saveProduct` and `runDueRenewals` blocked; invalid image URL rejected; admin product appears in `/products`; 3rd review creates the summary in 2.1 s; prompt injection in a review ignored; bad key keeps the old summary; diet plan only contains real in-stock matching packs; renewal creates an order with the right discount and stock drop; cancel works.
 
-**Gate 3:** to be confirmed on the live URL after the push.
+**Gate 3: PASSED** on the live URL (admin, reviews + AI summary, diet helper, birthday offer all verified there).
 
 ## Phase 4: Ship
-- [ ] Polish: loading / empty / error states, toasts, low-stock and out-of-stock badges, mobile width
-- [ ] P3 extras if time: similar products, admin dashboard cards
-- [ ] Run all 14 tests on the live URL in a private window; record Pass / Fail
-- [ ] Export every Claude Code session to `logs/` with `/export`
-- [ ] Search repo and `logs/` for keys and connection strings; remove any
-- [ ] Write `README.md`: live URL, stack, database, extras, 8-10 tests (include wrong-use), out-of-scope list, no tax/shipping note
-- [ ] Push, confirm on GitHub, recheck the live URL
+- [x] Polish: error state with Retry, friendly not-found page, button loading states, toasts, low-stock and out-of-stock badges, empty states, security headers. Not built: skeleton loading page (it broke redirect and 404 status codes; see decisions.md #31). Mobile width: layouts use responsive Tailwind classes but have NOT been checked by eye on a phone
+- [x] Run the full test list on the live URL: all 14 PRD tests passed (25 checks, `scripts/live-test.cjs`); results are in the README
+- [ ] Export every Claude Code session to `logs/` with `/export` (needs the user: it is a command only they can run)
+- [x] Search repo, git history and working tree for keys and connection strings: none found. **Before pushing `logs/`, scan again: this chat contains a pasted Gemini key and database password**
+- [x] Write `README.md`: live URL, stack, database, extras, tests with Pass/Fail, out-of-scope list, no tax/shipping note
+- [x] Push; confirmed deploy live and tests rerun on the live URL
+- [ ] Final check in a real private window by the user (location button, phone width)
 
-**Gate 4:** everything pushed before Fri 18 Dec, 8:00 PM (target noon).
+**Gate 4:** everything except `logs/` is pushed; target was noon Fri 18 Dec.
 
 ## Phase 5: Demo prep
-- [ ] Write the 6-minute script (PRD timings)
-- [ ] Prepare answers: tables and relations, add-to-cart and checkout flow, secrets, wrong-use handling, my choices vs AI's
-- [ ] Keep a notes file of decisions (mine vs the AI's) and one prompt that worked, one that failed
+- [x] Write the 6-minute script, question list and logins → `docs/demo-script.md`
+- [ ] Fill in "one prompt that worked, one that failed" in your own words
 - [ ] Rehearse once with a timer
-- [ ] Ready: live URL (private window), shopper and admin logins, database viewer, GitHub repo, Vercel dashboard
-- [ ] Test Zoom screen sharing, close extra tabs, notifications off, browser zoomed in
+- [ ] Ready: live URL (private window), shopper and admin logins, Supabase table editor, GitHub repo, Vercel dashboard
+- [ ] Test Zoom screen sharing; close extra tabs; zoom the browser in
 
 ## Cut order if time runs short
 1. E6 location  2. E5 subscriptions  3. E4 birthday offer  4. Polish items
