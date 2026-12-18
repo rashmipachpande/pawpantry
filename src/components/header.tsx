@@ -20,7 +20,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-40">
       <div className="bg-topbar text-white">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5">
+        <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 md:px-8">
           <Link href="/" className="text-xl font-bold text-white">🐾 PawPantry</Link>
           {ps && ps.pets.length > 0 && <PetSwitcher />}
           <form action="/products" method="get" role="search" className="ml-auto hidden md:block">
@@ -45,7 +45,7 @@ export async function Header() {
         </div>
       </div>
       <div className="border-b border-line-200 bg-surface">
-        <nav aria-label="Shop by pet" className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-1 px-4 py-1.5 text-sm font-medium">
+        <nav aria-label="Shop by pet" className="flex w-full flex-wrap items-center gap-1 px-4 py-1.5 md:px-8 text-sm font-medium">
           {([["dog", "Dogs"], ["cat", "Cats"], ["bird", "Birds"], ["fish", "Fish"]] as const).map(([p, label]) => (
             <Link key={p} className={sub} href={`/products?pet=${p}`}>{label}</Link>
           ))}
