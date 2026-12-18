@@ -35,19 +35,22 @@ Rule: do not start a phase until the previous gate passes on the live URL (priva
 ## Phase 0: Setup
 - [x] Empty folder, `git init`, public GitHub repo → https://github.com/rashmipachpande/pawpantry
 - [x] Commit `PLAN.md`, `CLAUDE.md`, `TODO.md`, `.gitignore`, `.env.example` (fake values)
-- [ ] Create Supabase project; put the pooled and direct connection strings in `.env` and Vercel (needs the user's Supabase account)
+- [x] Create Supabase project; pooled (6543) and session-pooler (5432) strings in `.env` and Vercel production; connection tested
 - [x] Get Gemini key (Google AI Studio); tested model listing and one JSON-mode call from a throwaway script; model `gemini-flash-latest`
 - [x] Scaffold Next.js 16 + TypeScript + Tailwind 4 + Prisma 7 (+ Zod, bcryptjs, jose, `@google/genai`, tsx); production build passes
-- [x] Deploy the empty app to Vercel (GitHub connected, auto-deploys from `main`) → https://pawpantry-phi.vercel.app (public, HTTP 200); production env vars GEMINI_API_KEY, GEMINI_MODEL, SESSION_SECRET set. DATABASE_URL and DIRECT_URL still to add after Supabase
+- [x] Deploy the empty app to Vercel (GitHub connected, auto-deploys from `main`) → https://pawpantry-phi.vercel.app (public, HTTP 200); production env vars GEMINI_API_KEY, GEMINI_MODEL, SESSION_SECRET set. DATABASE_URL and DIRECT_URL added too
 
 ## Phase 1: Foundation
-- [ ] Prisma schema from the D1 ER diagram; migrate
-- [ ] Seed script, safe to run twice: 30+ products (12 food, 8 toys, 5 grooming, 5 health), 1/3/10 kg variants for food, default variant otherwise, 1 admin, 1 shopper with 2 pets (one birthday this month), a few reviews
-- [ ] F1 Sign up / log in / log out: Zod validation, min 8 chars, bcrypt, duplicate email rejected, one generic wrong-password error, role `user` by default
-- [ ] Session helper and route guards (logged-in pages redirect to `/login`; admin pages blocked)
-- [ ] Base layout: header with cart count, toast system, theme applied
+- [x] Prisma schema from the D1 ER diagram; migrate (`prisma/schema.prisma`, migration `init` applied; adds order_no, CHECK constraints, RLS on all tables)
+- [x] Seed script, safe to run twice: 30 products (12 food, 8 toys, 5 grooming, 5 health), 54 variants (food 1/3/10 kg), admin, shopper with 2 pets (Bruno has a birthday this month), 2 reviews on "Adult Dog Chicken & Rice" (`npm run seed`)
+- [x] F1 Sign up / log in / log out: Zod validation, min 8 chars, bcrypt, duplicate email rejected, one generic wrong-password error, role `user` forced (tested by hand against the production build)
+- [x] Session helper and route guards (`src/lib/session.ts`, `src/lib/guards.ts`): `requireUserPage`, `requireAdminPage`
+- [x] Base layout: header with cart count, toast provider, theme tokens applied
+- [x] Pure logic written and checked with 11 assertions: life stage, Good-for match, pricing (`src/lib/*.ts`)
 
-**Gate 1:** sign up and log in work on the live URL.
+**Gate 1:** sign up and log in work on the live URL (check after the push below).
+
+Demo logins (throwaway, seeded): admin `admin@pawpantry.test`, shopper `asha@pawpantry.test`.
 
 ## Phase 2: Store core
 - [ ] F2 Product list from the database (image, name, pet type, category, "from price", stock status)
