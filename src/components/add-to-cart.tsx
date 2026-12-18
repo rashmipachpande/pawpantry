@@ -34,7 +34,7 @@ export function AddToCart({ variants, loggedIn, loginNext }: { variants: V[]; lo
             {variants.map((x) => (
               <button key={x.id} type="button" disabled={x.stock === 0} aria-pressed={x.id === sel}
                 onClick={() => { setSel(x.id); setQty(1); }}
-                className={`rounded-control border px-3 py-2 text-sm ${x.id === sel ? "border-brand-600 bg-brand-50 font-medium" : "border-line-200 bg-white"} ${x.stock === 0 ? "cursor-not-allowed text-ink-600 line-through opacity-60" : ""}`}>
+                className={`rounded-control border px-3 py-2 text-sm ${x.id === sel ? "border-brand-600 bg-brand-50 font-medium" : "border-line-200 bg-surface"} ${x.stock === 0 ? "cursor-not-allowed text-ink-600 line-through opacity-60" : ""}`}>
                 {x.label} · {formatPaise(x.pricePaise)}{x.stock === 0 ? " (out of stock)" : ""}
               </button>
             ))}

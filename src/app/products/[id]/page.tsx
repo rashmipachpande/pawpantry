@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <section className="rounded-card bg-brand-50 p-4">
           <h2 className="text-xl font-bold">Customers say</h2>
           <p className="mt-1">{summary.summary}</p>
-          <div className="mt-2 flex flex-wrap gap-2">{tags.map((tg) => <span key={tg} className="rounded-full bg-white px-3 py-1 text-sm">{tg}</span>)}</div>
+          <div className="mt-2 flex flex-wrap gap-2">{tags.map((tg) => <span key={tg} className="rounded-full bg-surface px-3 py-1 text-sm">{tg}</span>)}</div>
           <p className="mt-2 text-xs text-info-600">AI-generated from customer reviews</p>
         </section>
       )}
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         {reviews.length === 0 ? <p className="text-ink-600">No reviews yet.</p> : (
           <ul className="space-y-3">
             {reviews.map((r) => (
-              <li key={r.id} className="rounded-card border border-line-200 bg-white p-3">
+              <li key={r.id} className="rounded-card border border-line-200 bg-surface p-3">
                 <p><span className="text-amber-500">{"★".repeat(r.rating)}</span><span className="text-line-200">{"★".repeat(5 - r.rating)}</span> <strong>{r.user.name}</strong> <span className="text-sm text-ink-600">{r.createdAt.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span></p>
                 <p className="mt-1 whitespace-pre-wrap">{r.body}</p>
               </li>

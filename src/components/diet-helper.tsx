@@ -18,7 +18,7 @@ export function DietHelper({ petId, petName }: { petId: string; petName: string 
       </button>
       {error && <p role="alert" className="rounded-control bg-red-50 p-3 text-danger-600">{error}</p>}
       {rows && (
-        <div className="overflow-x-auto rounded-card border border-line-200 bg-white">
+        <div className="overflow-x-auto rounded-card border border-line-200 bg-surface">
           <table className="w-full text-left text-sm">
             <thead className="bg-brand-50"><tr><th className="p-3">Product</th><th className="p-3">Pack</th><th className="p-3">Grams per day</th><th className="p-3">Why</th><th className="p-3"></th></tr></thead>
             <tbody>

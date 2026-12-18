@@ -173,7 +173,7 @@ try {
     if (!total) throw new Error("no total");
     await shot("07-cart");
     // increase then remove the toy line
-    await page.getByRole("button", { name: "Remove" }).last().click();
+    await page.locator("li", { hasText: "Rope Tug Toy" }).getByRole("button", { name: "Remove" }).click();
     await page.getByRole("heading", { name: /Your cart \(1 item\)/ }).waitFor();
     // add the toy again so the subscription is tested through checkout
     await page.goto(BASE + "/products?q=Rope Tug"); await page.locator("a[href^='/products/']").first().click();
@@ -252,6 +252,7 @@ try {
 
   // ---------- Reviews + AI ----------
   await step("Review: buyer posts the 3rd review and the AI 'Customers say' box appears with its label", async () => {
+    const baseReviews = Number((await db.query("select count(*) c from reviews r join products p on p.id=r.product_id where p.name='Adult Dog Chicken & Rice'")).rows[0].c);
     await page.goto(BASE + "/products?q=Adult Dog Chicken"); await page.locator("a[href^='/products/']").first().click();
     await page.getByRole("radio", { name: "5 stars" }).click();
     await page.fill("#review-body", "Rocky loves this and his coat looks great. Good value in the 3 kg pack.");
@@ -259,7 +260,7 @@ try {
     await page.getByText("Review saved").waitFor();
     await page.getByRole("heading", { name: "Customers say" }).waitFor({ timeout: 30000 });
     await page.getByText("AI-generated from customer reviews").waitFor();
-    await page.getByText(/\(3 reviews\)/).waitFor();
+    await page.getByText(new RegExp(`\\(${baseReviews + 1} reviews\\)`)).waitFor();
     await shot("12-customers-say");
   });
   await step("Review without buying: the product page tells the user to buy first", async () => {

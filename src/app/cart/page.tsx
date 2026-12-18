@@ -9,7 +9,7 @@ export default async function CartPage() {
   const { items, birthdayPets, priced } = await loadCart(user.id);
   if (items.length === 0) {
     return (
-      <div className="rounded-card border border-line-200 bg-white p-10 text-center">
+      <div className="rounded-card border border-line-200 bg-surface p-10 text-center">
         <h1 className="text-2xl font-bold">Your cart is empty</h1>
         <Link href="/products" className="mt-4 inline-block rounded-control bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700">Shop products</Link>
       </div>
@@ -20,7 +20,7 @@ export default async function CartPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Your cart ({items.length} {items.length === 1 ? "item" : "items"})</h1>
       {birthdayPets.length > 0 && <p className="rounded-card bg-blue-50 p-3 text-sm text-info-600">🎂 Birthday month for {birthdayPets.join(", ")}! 10% off is applied automatically.</p>}
-      <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-white">
+      <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-surface">
         {items.map((i, idx) => {
           const l = priced.lines[idx];
           return (
@@ -39,7 +39,7 @@ export default async function CartPage() {
           );
         })}
       </ul>
-      <div className="ml-auto max-w-sm space-y-1 rounded-card border border-line-200 bg-white p-4">
+      <div className="ml-auto max-w-sm space-y-1 rounded-card border border-line-200 bg-surface p-4">
         <p className="flex justify-between"><span>Subtotal</span><span>{formatPaise(priced.subtotal)}</span></p>
         {priced.discount > 0 && <p className="flex justify-between text-info-600"><span>Discount</span><span>− {formatPaise(priced.discount)}</span></p>}
         <p className="flex justify-between border-t border-line-200 pt-2 text-lg font-bold"><span>Total</span><span>{formatPaise(priced.total)}</span></p>

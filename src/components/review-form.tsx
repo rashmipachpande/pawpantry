@@ -11,7 +11,7 @@ export function ReviewForm({ productId, initial }: { productId: string; initial?
   const toast = useToast();
   const router = useRouter();
   return (
-    <form className="space-y-3 rounded-card border border-line-200 bg-white p-4" onSubmit={(e) => {
+    <form className="space-y-3 rounded-card border border-line-200 bg-surface p-4" onSubmit={(e) => {
       e.preventDefault();
       start(async () => {
         const r = await saveReview({ productId, rating, body });

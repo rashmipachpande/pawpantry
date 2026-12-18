@@ -23,11 +23,11 @@ export default async function PetsPage({ searchParams }: { searchParams: SP }) {
           <p className="mb-4 rounded-card bg-brand-50 p-4">Welcome! Add your first pet to see which products suit them.</p>
         )}
         {pets.length === 0 ? (
-          <p className="rounded-card border border-line-200 bg-white p-6 text-ink-600">No pets yet. Add your first pet to see products that suit them.</p>
+          <p className="rounded-card border border-line-200 bg-surface p-6 text-ink-600">No pets yet. Add your first pet to see products that suit them.</p>
         ) : (
           <ul className="space-y-3">
             {pets.map((p) => (
-              <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-card border border-line-200 bg-white p-4 shadow-card">
+              <li key={p.id} className="flex flex-wrap items-center gap-3 rounded-card border border-line-200 bg-surface p-4 shadow-card">
                 <div className="flex-1">
                   <p className="font-bold">{p.name}</p>
                   <p className="text-sm text-ink-600 capitalize">

@@ -9,7 +9,7 @@ export default async function AdminOrders() {
       <h1 className="text-2xl font-bold">All orders ({orders.length})</h1>
       <RenewalsForm />
       {orders.length === 0 ? <p className="text-ink-600">No orders yet.</p> : (
-        <div className="overflow-x-auto rounded-card border border-line-200 bg-white">
+        <div className="overflow-x-auto rounded-card border border-line-200 bg-surface">
           <table className="w-full text-left text-sm">
             <thead className="bg-brand-50"><tr><th className="p-3">Order</th><th className="p-3">Date</th><th className="p-3">Customer</th><th className="p-3">Items</th><th className="p-3">Total</th></tr></thead>
             <tbody>

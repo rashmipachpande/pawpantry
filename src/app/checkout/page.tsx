@@ -11,7 +11,7 @@ export default async function CheckoutPage() {
   return (
     <div className="grid gap-8 md:grid-cols-[1fr_340px]">
       <CheckoutForm defaultName={user.name} />
-      <aside className="h-fit space-y-2 rounded-card border border-line-200 bg-white p-4">
+      <aside className="h-fit space-y-2 rounded-card border border-line-200 bg-surface p-4">
         <h2 className="text-lg font-bold">Order summary</h2>
         {items.map((i, idx) => (
           <p key={i.id} className="flex justify-between gap-2 text-sm"><span>{i.variant.product.name} ({i.variant.label}) × {i.quantity}</span><span>{formatPaise(priced.lines[idx].net)}</span></p>

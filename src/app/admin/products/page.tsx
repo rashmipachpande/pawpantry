@@ -9,7 +9,7 @@ export default async function AdminProducts() {
     <div className="space-y-4">
       <div className="flex items-center justify-between"><h1 className="text-2xl font-bold">Products ({products.length})</h1>
         <Link href="/admin/products/new" className="rounded-control bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700">+ New product</Link></div>
-      <div className="overflow-x-auto rounded-card border border-line-200 bg-white">
+      <div className="overflow-x-auto rounded-card border border-line-200 bg-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-brand-50"><tr><th className="p-3">Name</th><th className="p-3">Pet</th><th className="p-3">Stage</th><th className="p-3">Category</th><th className="p-3">From</th><th className="p-3">Stock</th><th className="p-3">Status</th><th className="p-3"></th></tr></thead>
           <tbody>

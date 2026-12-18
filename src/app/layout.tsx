@@ -3,6 +3,9 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { ToastProvider } from "@/components/toast";
+import { PetMascot } from "@/components/pet-mascot";
+import { getCurrentUser } from "@/lib/guards";
+import { getPetsAndSelected } from "@/lib/selected-pet";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
@@ -11,16 +14,23 @@ export const metadata: Metadata = {
   description: "Pet-aware shopping for dog, cat, bird and fish owners.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Applies the saved dark-mode choice before first paint (no flash).
+const themeScript = `try{if(localStorage.getItem('pp_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const user = await getCurrentUser();
+  const selected = user ? (await getPetsAndSelected(user.id)).selected : null;
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="flex min-h-full flex-col">
         <ToastProvider>
           <Header />
           <main className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6">{children}</main>
-          <footer className="border-t border-line-200 py-4 text-center text-sm text-ink-600">
+          <footer className="border-t border-line-200 py-4 pr-24 text-center text-sm text-ink-600">
             PawPantry is a demo store: payments are fake and nothing is shipped.
           </footer>
+          <PetMascot key={selected?.id ?? "guest"} kind={selected?.petType ?? "dog"} name={selected?.name ?? "Paw"} />
         </ToastProvider>
       </body>
     </html>

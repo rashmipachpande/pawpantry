@@ -29,7 +29,7 @@ export function CheckoutForm({ defaultName }: { defaultName: string }) {
       { timeout: 10000 },
     );
   }
-  const input = "w-full rounded-control border border-line-200 bg-white px-3 py-2";
+  const input = "w-full rounded-control border border-line-200 bg-surface px-3 py-2";
   const field = (name: string, label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div>
       <label htmlFor={name} className="mb-1 block text-sm font-medium">{label}</label>

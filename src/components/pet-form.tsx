@@ -10,10 +10,10 @@ export function PetForm({ pet }: { pet?: Pet }) {
   const [state, action, pending] = useActionState<FormState, FormData>(savePet, undefined);
   const err = (k: string) => state?.fieldErrors?.[k];
   const val = (k: string, d?: string | null) => state?.values?.[k] ?? d ?? "";
-  const input = "w-full rounded-control border border-line-200 bg-white px-3 py-2";
+  const input = "w-full rounded-control border border-line-200 bg-surface px-3 py-2";
   const E = (k: string) => err(k) && <p className="mt-1 text-sm text-danger-600">{err(k)}</p>;
   return (
-    <form action={action} className="space-y-3 rounded-card border border-line-200 bg-white p-4 shadow-card">
+    <form action={action} className="space-y-3 rounded-card border border-line-200 bg-surface p-4 shadow-card">
       <h2 className="text-lg font-bold">{pet ? `Edit ${pet.name}` : "Add a pet"}</h2>
       {pet && <input type="hidden" name="id" value={pet.id} />}
       <div><label htmlFor="name" className="mb-1 block text-sm font-medium">Name</label><input id="name" name="name" required defaultValue={val("name", pet?.name)} className={input} />{E("name")}</div>

@@ -12,7 +12,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
   const order = await db.order.findFirst({ where: { id: id.data, userId: user.id }, select: { id: true, orderNo: true } });
   if (!order) notFound();
   return (
-    <div className="mx-auto max-w-md rounded-card border border-line-200 bg-white p-8 text-center">
+    <div className="mx-auto max-w-md rounded-card border border-line-200 bg-surface p-8 text-center">
       <h1 className="text-2xl font-bold text-good-600">Order placed!</h1>
       <p className="mt-2">Your order number is <strong>PP-{order.orderNo}</strong>.</p>
       <div className="mt-6 flex justify-center gap-3">

@@ -10,9 +10,9 @@ export default async function OrdersPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">My orders</h1>
       {orders.length === 0 ? (
-        <p className="rounded-card border border-line-200 bg-white p-6 text-ink-600">No orders yet. <Link href="/products" className="text-brand-600 underline">Start shopping</Link></p>
+        <p className="rounded-card border border-line-200 bg-surface p-6 text-ink-600">No orders yet. <Link href="/products" className="text-brand-600 underline">Start shopping</Link></p>
       ) : (
-        <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-white">
+        <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-surface">
           {orders.map((o) => (
             <li key={o.id} className="flex flex-wrap items-center gap-4 p-4">
               <span className="font-bold">PP-{o.orderNo}</span>

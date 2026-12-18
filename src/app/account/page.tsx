@@ -9,11 +9,11 @@ export default async function AccountPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">My account</h1>
-      <section className="rounded-card border border-line-200 bg-white p-4"><p><strong>{user.name}</strong></p><p className="text-ink-600">{user.email}</p></section>
+      <section className="rounded-card border border-line-200 bg-surface p-4"><p><strong>{user.name}</strong></p><p className="text-ink-600">{user.email}</p></section>
       <section className="space-y-2">
         <h2 className="text-lg font-bold">Active subscriptions</h2>
-        {subs.length === 0 ? <p className="rounded-card border border-line-200 bg-white p-4 text-ink-600">No active subscriptions. Tick “Repeat every month” on a product to start one.</p> : (
-          <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-white">
+        {subs.length === 0 ? <p className="rounded-card border border-line-200 bg-surface p-4 text-ink-600">No active subscriptions. Tick “Repeat every month” on a product to start one.</p> : (
+          <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-surface">
             {subs.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3 p-4">
                 <span className="flex-1 font-medium">{s.variant.product.name} · {s.variant.label} × {s.quantity}</span>

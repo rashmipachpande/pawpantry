@@ -10,12 +10,12 @@ export function AuthForm({ mode, next }: { mode: "login" | "signup"; next?: stri
     <div>
       <label htmlFor={name} className="mb-1 block text-sm font-medium">{label}</label>
       <input id={name} name={name} type={type} required defaultValue={type === "password" ? undefined : state?.values?.[name]} autoComplete={auto} aria-invalid={!!err(name)} aria-describedby={err(name) ? `${name}-err` : undefined}
-        className="w-full rounded-control border border-line-200 bg-white px-3 py-2" />
+        className="w-full rounded-control border border-line-200 bg-surface px-3 py-2" />
       {err(name) && <p id={`${name}-err`} className="mt-1 text-sm text-danger-600">{err(name)}</p>}
     </div>
   );
   return (
-    <form action={action} className="mx-auto w-full max-w-sm space-y-4 rounded-card border border-line-200 bg-white p-6 shadow-card">
+    <form action={action} className="mx-auto w-full max-w-sm space-y-4 rounded-card border border-line-200 bg-surface p-6 shadow-card">
       <h1 className="text-2xl font-bold">{mode === "login" ? "Log in" : "Create your account"}</h1>
       {mode === "signup" && field("name", "Name", "text", "name")}
       {field("email", "Email", "email", "email")}

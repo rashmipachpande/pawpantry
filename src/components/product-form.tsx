@@ -14,7 +14,7 @@ export function ProductForm({ product }: { product?: P }) {
   const err = (k: string) => state?.fieldErrors?.[k];
   const val = (k: string, d?: string) => state?.values?.[k] ?? d ?? "";
   const E = (k: string) => err(k) && <p className="mt-1 text-sm text-danger-600">{err(k)}</p>;
-  const input = "w-full rounded-control border border-line-200 bg-white px-3 py-2";
+  const input = "w-full rounded-control border border-line-200 bg-surface px-3 py-2";
   const lab = "mb-1 block text-sm font-medium";
   const set = (i: number, k: keyof V, v: string) => setVariants((vs) => vs.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
   return (

@@ -9,7 +9,7 @@ export default async function AdminHome() {
     db.order.aggregate({ _sum: { totalPaise: true } }),
     db.productVariant.findMany({ where: { stock: { lte: 5 }, product: { isActive: true } }, include: { product: { select: { id: true, name: true } } }, orderBy: { stock: "asc" }, take: 20 }),
   ]);
-  const card = "rounded-card border border-line-200 bg-white p-4";
+  const card = "rounded-card border border-line-200 bg-surface p-4";
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Admin</h1>
@@ -21,7 +21,7 @@ export default async function AdminHome() {
       <section>
         <h2 className="mb-2 text-lg font-bold">Low stock (5 or fewer)</h2>
         {low.length === 0 ? <p className="text-ink-600">Nothing is running low.</p> : (
-          <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-white">
+          <ul className="divide-y divide-line-200 rounded-card border border-line-200 bg-surface">
             {low.map((v) => <li key={v.id} className="flex justify-between p-3"><Link className="hover:underline" href={`/admin/products/${v.product.id}/edit`}>{v.product.name} · {v.label}</Link><span className={v.stock === 0 ? "text-danger-600" : "text-warn-600"}>{v.stock === 0 ? "Out of stock" : `${v.stock} left`}</span></li>)}
           </ul>
         )}
