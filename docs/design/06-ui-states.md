@@ -26,3 +26,7 @@ Source: PRD "Usability and design". Every list and form needs loading, empty and
 
 ## Toasts
 Toast on add to cart, order placed and errors. Top right on desktop, bottom on mobile; auto-dismiss after 4 seconds; `aria-live="polite"`.
+
+
+## Added 18 Dec 2026
+Favourites: empty ("Nothing saved yet"), saving (optimistic heart, rolled back with an error toast), logged out (sent to login). Ask box: loading ("Thinking..."), error and AI-down fallback message. Order again: success toast with skipped packs listed, or error. Admin status button: saving, error, "Shipped ✓" when finished.

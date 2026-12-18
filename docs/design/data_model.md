@@ -260,3 +260,9 @@ Row exists only for products with 3 or more reviews. On AI failure the old row i
 - The `stock >= 0` check in the database is the last line of defence; the guarded `UPDATE ... WHERE stock >= qty` in the order transaction is the main one.
 - `order_items.variant_id` has no cascade from variants: deactivate products instead of deleting them so history stays intact.
 - Maps to PRD items: P1, P2 (pets table), P4 (variants), F5 to F7, E2, E4, E5.
+
+
+## Added 18 Dec 2026
+- `favorites`: id, user_id, product_id, created_at; unique `(user_id, product_id)`; both foreign keys cascade; RLS on, no policies.
+- `OrderStatus` enum: `placed`, `packed`, `shipped` (new values added; `placed` stays the default).
+- `orders.status_updated_at`: nullable timestamp set when an admin advances the status.

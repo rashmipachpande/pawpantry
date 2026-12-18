@@ -14,3 +14,6 @@ Admin-only pages. Source: PRD F1 to F8, P3, E1 to E6. Low-fidelity ASCII wirefra
 /admin/orders    Table: order no., customer, date, items, total   [Run due renewals] button
 ```
 - Admin form requires pet type and life stage (P1); price entered in rupees, saved as paise.
+
+
+> Update 18 Dec 2026: the live layout now follows mockup B (`docs/design/mockups/B-pet-first.html`): dark-green top bar with pet switcher, green accents, cart progress bar, order timeline and admin stats. Fields, labels and behaviour in this wireframe are unchanged.

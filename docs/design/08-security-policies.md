@@ -45,3 +45,7 @@ Guards (`lib/guards.ts`):
 - The diet helper only returns products the server offered as candidates; ids are re-checked on the server.
 - The API key is read from `GEMINI_API_KEY` on the server and never sent to the browser or logged.
 - Details: api_spec.md.
+
+
+## Added 18 Dec 2026
+`toggleFavorite`, `askProduct` and `reorder` need login; `reorder` reads the order by order id and user id; `advanceOrderStatus` is admin only, validated and forward-only; `selectPet` accepts only the user's own pet id. The AI ask box treats product text and the question as data and never as instructions.

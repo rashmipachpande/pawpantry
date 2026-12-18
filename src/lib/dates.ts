@@ -23,3 +23,9 @@ export function addOneMonth(d: Date): Date {
   r.setUTCDate(Math.min(d.getUTCDate(), last));
   return r;
 }
+
+/** Start (as a real instant) of the IST day that is `daysAgo` days before today. */
+export function startOfDayIST(daysAgo = 0, now?: Date): Date {
+  const n = nowIST(now);
+  return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() - daysAgo) - IST_OFFSET_MS);
+}

@@ -39,3 +39,7 @@ Contrast: text on `brand-600` is white (at least 4.5:1); status colours are neve
 
 ## Tailwind mapping
 Colours above go into `tailwind.config` under `theme.extend.colors`; font via CSS variable `--font-inter`; radius and shadow as named utilities. shadcn/ui components (button, input, dialog, toast) may be used and re-themed with these tokens.
+
+
+## Update 18 Dec 2026: Pet-First (mockup B) green theme
+The live tokens in `src/app/globals.css` now use green: `brand-600 #15803D`, `brand-700 #14532D`, `brand-100 #D1E7D8`, `brand-50 #ECF7EF`, `ink-900 #14291C`, `ink-600 #4B5F52`, `line-200 #D1E7D8`, `page #F3F8F4`, `topbar #14532D`, `good-50 #DCFCE7`. `surface` replaces literal white. Dark mode: `html[data-theme="dark"]` overrides the same tokens (toggle in the header, saved in `localStorage`). The orange table above is the earlier proposal.

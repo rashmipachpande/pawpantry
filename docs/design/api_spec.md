@@ -56,3 +56,12 @@ Shared wrapper `lib/ai/gemini.ts`:
 - Browser geolocation gives coordinates; `GET /api/geocode?lat&lng` runs on the server, calls a reverse-geocoding provider, and returns `{ city, pincode }`.
 - Provider is chosen in Phase 3 (free, keyless option such as OpenStreetMap Nominatim, with a valid server-side User-Agent and low volume). Coordinates are not stored.
 - Failure modes: permission denied (browser), lookup failed or no pincode found (server); each shows a clear message and leaves fields editable.
+
+
+## Added 18 Dec 2026 (redesign, extras, Favourites)
+All return `{ ok, data } | { ok: false, error }`; the server re-checks login, role and ownership.
+- `selectPet(form)`: login required; pet id (uuid) must belong to the user; sets cookie `pp_pet`. Changes emphasis only.
+- `toggleFavorite(productId)`: login required; uuid; product must exist and be active; returns `{ saved }`.
+- `askProduct({ productId, question })` (X7): login; question 3 to 200 characters (Zod); product facts and review summary are sent as data, never instructions; 15 s timeout; in-memory cache and 5 s cooldown; friendly error if the AI fails.
+- `reorder(orderId)` (X9): login; order read by order id and user id together; skips sold-out or inactive packs, caps quantity to stock; returns `{ added, skipped[] }`.
+- `advanceOrderStatus(orderId)` (X10): admin only; uuid; moves placed > packed > shipped one step; guarded update; cannot skip or go back.

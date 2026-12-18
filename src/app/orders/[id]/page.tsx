@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { requireUserPage } from "@/lib/guards";
 import { formatPaise } from "@/lib/money";
+import { OrderTimeline } from "@/components/order-timeline";
+import { ReorderButton } from "@/components/reorder-button";
 import { uuid } from "@/lib/validation/shop";
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +18,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
     <div className="space-y-4">
       <p><Link href="/orders" className="text-brand-600 underline">← All orders</Link></p>
       <h1 className="text-2xl font-bold">Order PP-{order.orderNo} <span className="text-base font-normal text-ink-600 capitalize">· {order.status}</span></h1>
+      <OrderTimeline status={order.status} />
       <p className="text-sm text-ink-600">{order.createdAt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</p>
       <div className="overflow-x-auto rounded-card border border-line-200 bg-surface">
         <table className="w-full text-left text-sm">
@@ -36,6 +39,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
         {order.discountPaise > 0 && <p className="flex justify-between text-info-600"><span>Discount</span><span>− {formatPaise(order.discountPaise)}</span></p>}
         <p className="flex justify-between text-lg font-bold"><span>Total</span><span>{formatPaise(order.totalPaise)}</span></p>
       </div>
+      <ReorderButton orderId={order.id} />
       <div className="rounded-card border border-line-200 bg-surface p-4 text-sm">
         <p className="font-medium">Delivery address</p>
         <p>{order.shipName}, {order.phone}</p><p>{order.addressLine}, {order.city} {order.pincode}</p>

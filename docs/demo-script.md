@@ -28,3 +28,7 @@ Note: the "third review" needs the shopper to have bought that product. Place th
 
 - Worked: one feature per prompt with its acceptance criteria and the design docs as context (for example, the place-order transaction).
 - Failed or needed a fix: a global loading skeleton made redirects and "not found" return HTTP 200 (caught by the live test run, then removed); a first Gemini model choice was 30 seconds slow and was swapped for a lite model.
+
+
+## Added for the redesign (18 Dec 2026)
+After login: switch pet in the header (banner, "Picked for" row and the floating character change); hover the character (smile and twirl); heart a product and open Saved; on a product page zoom the photo, open "Why this fits", ask a question; in the cart read the discount message; open an order, show the timeline, click Order again; as admin show the stats chart and mark an order packed then shipped; toggle dark mode.

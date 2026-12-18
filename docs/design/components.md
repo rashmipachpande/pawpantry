@@ -27,3 +27,7 @@ Source: PRD "Usability and design". Visual values come from design_tokens.md.
 
 ## First-login prompt (decision)
 After a successful login or signup, if the user has no pets, show a dismissible banner on Home and the product list: "Add your pet to see which products suit them" with an "Add a pet" button to `/pets`. Signup redirects straight to `/pets` with the form open. Dismissal is remembered for the session only, so the banner returns next login until a pet exists.
+
+
+## Added 18 Dec 2026
+Header with pet switcher chips (`aria-pressed`), Saved and Cart links, theme toggle; `PetMascot` (floating SVG pet, smiles and twirls on hover, tap or focus); `FavoriteButton` (heart, optimistic); `ImageZoom` (hover lens, click to enlarge, Esc closes); "Why this fits" disclosure; "You may also like" row; `AskProduct` box; `OrderTimeline`; `AdvanceStatusButton` (admin); `ReorderButton`; admin 7-day SVG chart.

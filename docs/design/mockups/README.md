@@ -18,3 +18,6 @@ Open any `.html` file in a browser (double-click, or right-click in VS Code and 
 Mockups F to J also include a "My pets" screen (life stage and AI diet plan).
 
 All ten keep every brief feature and the 10 approved extras (zoom, why-it-fits, cart progress, stock labels, dark mode, admin stats, AI ask box, pet-aware home, reorder, order timeline). Only look and layout differ.
+
+
+**Chosen on 18 Dec 2026: B Pet-First.** It is now the live design.

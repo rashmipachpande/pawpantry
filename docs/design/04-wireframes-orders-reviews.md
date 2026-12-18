@@ -56,3 +56,6 @@ Add / edit form: Name · Type (dog/cat/bird/fish) · Date of birth · Weight (op
 | Sign up: Name · Email · Password (8+ chars) · [Create account]|
 | Log in:  Email · Password · [Log in]   one generic error      |
 ```
+
+
+> Update 18 Dec 2026: the live layout now follows mockup B (`docs/design/mockups/B-pet-first.html`): dark-green top bar with pet switcher, green accents, cart progress bar, order timeline and admin stats. Fields, labels and behaviour in this wireframe are unchanged.

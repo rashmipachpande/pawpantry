@@ -18,6 +18,7 @@ export default async function OrdersPage() {
               <span className="font-bold">PP-{o.orderNo}</span>
               <span className="text-sm text-ink-600">{o.createdAt.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" })}</span>
               <span className="text-sm text-ink-600">{o._count.items} {o._count.items === 1 ? "item" : "items"}</span>
+              <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium capitalize text-brand-700">{o.status}</span>
               <span className="ml-auto font-bold">{formatPaise(o.totalPaise)}</span>
               <Link href={`/orders/${o.id}`} className="text-brand-600 underline">View</Link>
             </li>

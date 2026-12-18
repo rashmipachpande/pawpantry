@@ -38,3 +38,6 @@ Logged-in purchase flow. Source: PRD F1 to F8, P3, E1 to E6. Low-fidelity ASCII 
 | Order placed!   Order number: PP-1042                         |
 | [ View order ]   [ Keep shopping ]                            |
 ```
+
+
+> Update 18 Dec 2026: the live layout now follows mockup B (`docs/design/mockups/B-pet-first.html`): dark-green top bar with pet switcher, green accents, cart progress bar, order timeline and admin stats. Fields, labels and behaviour in this wireframe are unchanged.

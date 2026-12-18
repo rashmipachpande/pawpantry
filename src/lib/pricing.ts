@@ -22,3 +22,9 @@ export function priceOrder(lines: PriceLineInput[], birthdayMonth: boolean) {
   const discount = priced.reduce((s, l) => s + l.discount, 0);
   return { lines: priced, subtotal, discount, total: subtotal - discount };
 }
+
+/** Extra 3: what to tell the shopper about discounts in the cart. Uses the rules above; changes no price. */
+export function discountHint(order: { discount: number }, anyRepeat: boolean): { kind: "saving"; savedPaise: number } | { kind: "tip" } | null {
+  if (order.discount > 0) return { kind: "saving", savedPaise: order.discount };
+  return anyRepeat ? null : { kind: "tip" };
+}

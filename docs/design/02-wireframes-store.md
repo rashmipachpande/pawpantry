@@ -87,3 +87,6 @@ Public browsing pages. Source: PRD F1 to F8, P3, E1 to E6. Low-fidelity ASCII wi
 - Review box states: logged out ("Log in to review"), not a buyer ("Buy this product to review"), buyer (form; pre-filled if they already reviewed).
 - "Customers say" appears only with 3 or more reviews.
 - Non-food products show a single "Default" pack, so no selector is drawn.
+
+
+> Update 18 Dec 2026: the live layout now follows mockup B (`docs/design/mockups/B-pet-first.html`): dark-green top bar with pet switcher, green accents, cart progress bar, order timeline and admin stats. Fields, labels and behaviour in this wireframe are unchanged.

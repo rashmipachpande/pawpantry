@@ -55,3 +55,5 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 18 Dec 2026: live values are in src/app/globals.css (green Pet-First theme, dark mode via html[data-theme="dark"]). */

@@ -112,3 +112,14 @@ Never cut: F1 to F8, P1 to P5, E1, deployment, README tests.
 - [x] `CLAUDE.md`, `PLAN.md`, `logs/`, `README.md` in repo
 - [x] No keys, passwords or connection strings in repo or logs
 - [ ] Final push confirmed before Fri 18 Dec, 8:00 PM
+
+
+## Phase R: Pet-First redesign, 10 extras and Favourites (18 Dec 2026)
+- [x] Migration: favorites table, order status packed/shipped (additive, applied)
+- [x] Green tokens, header with pet switcher, dark mode, selected pet cookie
+- [x] Animated pet character (SVG; smile and twirl on hover or tap)
+- [x] Favourites / Saved items
+- [x] X1 zoom and You may also like, X2 why this fits, X3 cart hint, X4 stock labels
+- [x] X5 dark mode, X6 admin stats, X8 pet-aware home
+- [x] X7 AI ask box, X9 order again, X10 order timeline and admin status steps
+- [ ] Final full test run on live and push before 8:00 PM

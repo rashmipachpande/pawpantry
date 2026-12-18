@@ -48,6 +48,22 @@ Ten tables: `users`, `pets`, `products`, `product_variants`, `cart_items`, `orde
 | E5 | Subscribe and save: 5% off, subscriptions listed on the account page with cancel, and an admin "run due renewals" button |
 | E6 | "Use my location" on checkout fills city and pincode (OpenStreetMap lookup), still editable |
 
+**Redesign and 10 extras (added 18 Dec 2026, look and layout only for the brief features):** the store uses the "Pet-First" design (mockup B in `docs/design/mockups/`): dark-green top bar, a pet switcher (remembered), a "Shopping for [pet]" banner and a floating animated pet character that smiles and twirls on hover or tap. Brief features and the six ideas behave as before. Added:
+
+| # | Extra |
+| --- | --- |
+| X1 | Product photo zoom (hover or tap) and a "You may also like" row (similar, in stock) |
+| X2 | "Why this fits" explanation next to the Good-for tag |
+| X3 | Cart message: the saving applied, or a tip to repeat monthly for 5% off |
+| X4 | Stock labels: "Low stock · only N left", "Out of stock · back soon" |
+| X5 | Dark mode toggle (remembered in the browser) |
+| X6 | Admin dashboard: orders and revenue today, 7-day chart |
+| X7 | AI "Ask about this product" (login required, 200 characters, fallback if the AI is down) |
+| X8 | Home shows "Picked for [selected pet]" |
+| X9 | "Order again" on an order (skips sold-out packs and says so) |
+| X10 | Order timeline Placed > Packed > Shipped; admin moves it one step at a time |
+| Fav | Favourites / Saved items: heart on cards and product page, `/favorites` page (approved exception to the "no wishlist" rule) |
+
 Discounts never stack: for each order line the larger of the birthday (10%) and subscription (5%) discount applies, and the percentage is stored on the order item.
 
 ## How it is kept safe
@@ -80,11 +96,13 @@ All 14 tests in the PRD were run against https://pawpantry-phi.vercel.app by a s
 | 13 | Extras | Pet with a birthday this month | 10% off applied automatically and recorded on the order item | **Pass** |
 | 14 | Extras | Diet helper for Bruno | Only real, in-stock, matching packs with grams per day, ends with "Check with your vet" | **Pass** |
 
+Extra checks for the redesign and X1 to X10 (zoom, why-fits, you-may-like, cart hint, order again with a sold-out pack, admin stats, admin status steps) are in `scripts/e2e.mjs`.
+
 Not covered by the script (try by hand): the browser's location permission prompt for "Use my location", and how pages look on a phone.
 
 ## Out of scope (stated up front)
 
-Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, wishlists, multi-language. There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are real openly licensed photos stored in `public/products/` (credits in `docs/image-credits.md`); admins paste an image URL (no uploads).
+Real payments, email or SMS, delivery tracking, multiple saved addresses, coupons, multi-language (Favourites / Saved items were added later at the user's request). There is **no tax and no shipping fee** in this first version. Prices are in Indian rupees. Product images are real openly licensed photos stored in `public/products/` (credits in `docs/image-credits.md`); admins paste an image URL (no uploads).
 
 ## Run it locally
 

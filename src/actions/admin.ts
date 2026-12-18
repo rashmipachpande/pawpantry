@@ -9,6 +9,7 @@ import { addOneMonth, currentMonthIST, nowIST } from "@/lib/dates";
 import { priceOrder } from "@/lib/pricing";
 import type { FormState } from "./auth";
 import { echo } from "@/lib/form-values";
+import { nextStatus } from "@/lib/order-status";
 
 export async function saveProduct(_: FormState, form: FormData): Promise<FormState> {
   // Role is re-checked here: hiding the admin pages is never enough.
@@ -97,4 +98,21 @@ export async function runDueRenewals(_: RenewalState, form: FormData): Promise<R
   }
   revalidatePath("/admin/orders");
   return { message: `${created} renewal order${created === 1 ? "" : "s"} created.${skipped.length ? ` Skipped: ${skipped.join("; ")}.` : ""}${subs.length === 0 ? " No subscriptions were due." : ""}` };
+}
+
+/** Extra 10: admin moves an order one step forward (placed > packed > shipped). Never skips, never goes back. */
+export async function advanceOrderStatus(orderId: string): Promise<{ ok: true; data: { status: string } } | { ok: false; error: string }> {
+  const admin = await adminOrNull();
+  if (!admin) return { ok: false, error: "Not allowed" };
+  if (!uuid.safeParse(orderId).success) return { ok: false, error: "Invalid order" };
+  const order = await db.order.findUnique({ where: { id: orderId }, select: { status: true } });
+  if (!order) return { ok: false, error: "Order not found" };
+  const next = nextStatus(order.status);
+  if (!next) return { ok: false, error: "This order is already shipped" };
+  // Guarded update: only moves if the status is still what we just read.
+  const r = await db.order.updateMany({ where: { id: orderId, status: order.status }, data: { status: next, statusUpdatedAt: new Date() } });
+  if (r.count === 0) return { ok: false, error: "The order changed. Please refresh." };
+  revalidatePath("/admin/orders");
+  revalidatePath("/orders", "layout");
+  return { ok: true, data: { status: next } };
 }

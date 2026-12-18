@@ -6,6 +6,7 @@ import { uuid } from "@/lib/validation/shop";
 import { AddToCart } from "@/components/add-to-cart";
 import { ReviewForm } from "@/components/review-form";
 import Link from "next/link";
+import { AskProduct } from "@/components/ask-product";
 import { ImageZoom } from "@/components/image-zoom";
 import { FavoriteButton } from "@/components/favorite-button";
 import { ProductCard } from "@/components/product-card";
@@ -68,6 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <h2 className="mb-2 text-xl font-bold">Description</h2>
         <p className="text-ink-600">{product.description}</p>
       </section>
+      <AskProduct productId={product.id} loggedIn={!!user} />
       {similar.length > 0 && (
         <section data-testid="you-may-like">
           <h2 className="mb-1 text-xl font-bold">You may also like</h2>

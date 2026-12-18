@@ -103,3 +103,7 @@ AND (product.life_stage == pet.life_stage OR product.life_stage == 'all')
 - Allowed `payment_method` values: proposing `card`, `upi`, `cod`.
 - Renewal orders reuse the subscriber's most recent order address (no saved addresses in v1).
 - Phone format: 10 digits, Indian mobile.
+
+
+## Update 18 Dec 2026
+Look and layout follow mockup B (Pet-First). Features in this overview are unchanged. Added: the 10 extras and Favourites listed in the README.

@@ -13,6 +13,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
   if (!order) notFound();
   return (
     <div className="mx-auto max-w-md rounded-card border border-line-200 bg-surface p-8 text-center">
+      <ol aria-label="Steps" className="mb-2 flex justify-center gap-2 text-sm text-ink-600"><li>1 Cart</li><li>›</li><li>2 Checkout</li><li>›</li><li className="font-bold text-brand-700">3 Done</li></ol>
       <h1 className="text-2xl font-bold text-good-600">Order placed!</h1>
       <p className="mt-2">Your order number is <strong>PP-{order.orderNo}</strong>.</p>
       <div className="mt-6 flex justify-center gap-3">
