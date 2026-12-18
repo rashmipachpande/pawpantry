@@ -37,8 +37,8 @@ const watch = (p, label) => {
 };
 const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-const db = new pg.Client({ connectionString: process.env.DIRECT_URL });
-await db.connect();
+const db = new pg.Pool({ connectionString: process.env.DIRECT_URL, max: 2 }); // pool: survives idle connection resets
+db.on("error", () => {});
 const stockBefore = (await db.query("select id, stock from product_variants")).rows;
 
 const browser = await chromium.launch();
@@ -308,6 +308,16 @@ try {
     await shot("13-diet");
   });
 
+  await step("Diet helper for a FISH (small daily amounts): plan with grams per day and 'Check with your vet'", async () => {
+    await page.goto(BASE + "/pets");
+    await page.fill("#name", "Bubble"); await page.selectOption("#petType", "fish"); await page.fill("#birthDate", `${new Date().getFullYear()}-01-10`);
+    await page.getByRole("button", { name: "Save pet" }).click();
+    await page.getByText("Bubble", { exact: true }).first().waitFor();
+    await page.locator("li", { hasText: "Bubble" }).getByRole("link", { name: "Diet plan" }).click();
+    await page.getByRole("button", { name: /Generate plan for Bubble/ }).click();
+    await page.getByRole("columnheader", { name: "Grams per day" }).waitFor({ timeout: 30000 });
+    await page.getByText("Check with your vet.").waitFor();
+  });
   await step("Extra 7: AI ask box rejects a too-short question; answers a normal one; an injection attempt does not leak the prompt", async () => {
     await page.goto(BASE + "/products?q=Adult Dog Chicken"); await page.locator("a[href^='/products/']").first().click();
     await page.fill("#ask-q", "hi"); await page.getByRole("button", { name: "Ask", exact: true }).click();
