@@ -69,17 +69,19 @@ Checked by script against a local production build: logged-out redirects, empty 
 **Gate 2:** check on the live URL after the push (sign up, add pet, tags, pack size, checkout, order in history, stock drops).
 
 ## Phase 3: Admin and extras
-- [ ] F8 Admin: product list, add/edit product with variants (price, stock), deactivate, view all orders; new product shows in store at once
-- [ ] E1 Server-side role and ownership checks on every protected page and action; try the URLs by hand
-- [ ] E2 Reviews: buyers only, 1-5 stars, one per user per product, editable; average and count
-- [ ] E2 AI "Customers say" at 3+ reviews, regenerated on add/edit, labelled "AI-generated from customer reviews", keeps old summary on failure
-- [ ] E3 AI diet helper: in-stock matching products, grams per day, server validates product ids and pet type, ends with "Check with your vet", fallback if AI is down
-- [ ] E4 Birthday offer: 10% off once per order in the birthday month (Asia/Kolkata), banner and discount line
-- [ ] E5 Subscribe and save: 5% off, `subscriptions` row, account page list with cancel, admin "run due renewals"
-- [ ] E6 Use my location (only if time remains): geolocation, server route, fills city and pincode, error messages
-- [ ] Record discount percentage on each order item; larger discount wins per line
+- [x] F8 Admin (`/admin`, `/admin/products`, new/edit with pack sizes, activate/deactivate, `/admin/orders`); a new product appears in the store at once
+- [x] E1 Server-side role and ownership checks: admin layout (non-admin gets 404, logged-out goes to login), `adminOrNull()` inside every admin action, pets/cart/subscriptions/orders matched by id AND user id
+- [x] E2 Reviews: buyers only, 1-5 stars, one per user per product, editable; average and count on the product page
+- [x] E2 "Customers say" AI summary at 3+ reviews, regenerated on add/edit, labelled "AI-generated from customer reviews", old summary kept on failure
+- [x] E3 AI diet helper `/pets/[id]/diet`: only in-stock matching food, server re-validates every product and pack, grams per day, always ends with "Check with your vet", friendly fallback
+- [x] E4 Birthday offer: 10% off in the birthday month (Asia/Kolkata), banner in cart, discount line in cart, checkout and order
+- [x] E5 Subscribe and save: 5% off, account page lists active subscriptions with cancel, admin "run due renewals" (with a demo checkbox to treat all as due)
+- [x] E6 Use my location: `/api/geocode` (OpenStreetMap Nominatim) fills city and pincode, editable; permission denied and lookup failure messages. Browser permission flow itself must be tried by hand on the live site
+- [x] Discount percentage recorded on each order item; larger discount wins per line
 
-**Gate 3:** admin works and E1 to E3 work on the live URL.
+Checked by scripts against a local production build: logged-out and shopper blocked from all admin pages; shopper replaying `saveProduct` and `runDueRenewals` blocked; invalid image URL rejected; admin product appears in `/products`; 3rd review creates the summary in 2.1 s; prompt injection in a review ignored; bad key keeps the old summary; diet plan only contains real in-stock matching packs; renewal creates an order with the right discount and stock drop; cancel works.
+
+**Gate 3:** to be confirmed on the live URL after the push.
 
 ## Phase 4: Ship
 - [ ] Polish: loading / empty / error states, toasts, low-stock and out-of-stock badges, mobile width

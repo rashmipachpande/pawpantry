@@ -30,3 +30,10 @@ Decision log for PawPantry: what was decided, by whom, and why. Used for the dem
 | 22 | 2026-12-15 | Skipped 13-slot-rules, 15-image-storage and 16-recipe-to-cart from the screenshot | Adapt them | User | They do not match PawPantry | `docs/design/` |
 | 23 | 2026-12-15 | `decisions.md` is in the project root | Inside `docs/` | User | Easy to find; stays outside the design folder | `decisions.md` |
 | 24 | 2026-12-15 | Claude keeps an audit log of every change in `AUDIT_LOG.md` | None | User | Traceability for the demo | `AUDIT_LOG.md`, `CLAUDE.md` |
+| 25 | 2026-12-18 | `GEMINI_MODEL` is `gemini-3.1-flash-lite` | `gemini-flash-latest` (31.8 s), 2.5 models (unavailable to new users) | Claude, from measured latency | Page actions need a 1-2 s answer; the name is still one env var | `.env.example`, `api_spec.md` |
+| 26 | 2026-12-18 | Admin renewals form has a "treat all active subscriptions as due" checkbox | Only real due dates | Claude | Subscriptions are due a month out, so the demo would otherwise create nothing | `src/actions/admin.ts` |
+| 27 | 2026-12-18 | Existing pack sizes cannot be removed in the product form (new rows can) | Delete variants | Claude | Order items and carts point at variants; deactivate the product instead | `src/components/product-form.tsx` |
+| 28 | 2026-12-18 | Reverse geocoding uses OpenStreetMap Nominatim, server-side, with a generic User-Agent | Paid geocoder | Claude | Free, no key; low demo volume; coordinates not stored | `src/app/api/geocode/route.ts` |
+| 29 | 2026-12-18 | Birthday discount and subscription rows were built in Phase 2 with checkout | Wait for Phase 3 | Claude | Same pricing and transaction code | `src/actions/orders.ts` |
+| 30 | 2026-12-18 | Row-level security on all tables with no policies | Leave Supabase API open | Claude, after user shared the publishable key | The key could otherwise read `users` including password hashes | `prisma/migrations/*_init/migration.sql` |
+
