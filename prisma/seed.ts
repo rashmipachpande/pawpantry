@@ -10,7 +10,8 @@ type L = "young" | "adult" | "senior" | "all";
 type C = "food" | "toys" | "grooming" | "health";
 type Seed = { name: string; pet: P; stage: L; cat: C; desc: string; price: number; stock?: number[] };
 
-const img = (slug: string) => `https://picsum.photos/seed/${slug}/600/450`;
+// Catalog images live in public/products (made by scripts/make-product-images.py)
+const img = (slug: string) => `/products/${slug}.jpg`;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 // price = rupees for 1 kg (food) or the single price (others)
@@ -56,7 +57,7 @@ async function main() {
   for (const p of products) {
     const product = await db.product.upsert({
       where: { name: p.name },
-      update: {},
+      update: { imageUrl: img(slug(p.name)) }, // keeps stock and price edits, refreshes the image
       create: { name: p.name, description: p.desc, petType: p.pet, lifeStage: p.stage, category: p.cat, imageUrl: img(slug(p.name)) },
     });
     const variants =

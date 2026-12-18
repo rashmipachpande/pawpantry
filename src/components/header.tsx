@@ -12,8 +12,8 @@ export async function Header() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
         <Link href="/" className="text-xl font-bold text-brand-600">🐾 PawPantry</Link>
         <nav aria-label="Shop by pet" className="flex flex-wrap gap-1 text-sm">
-          {(["dog", "cat", "bird", "fish"] as const).map((p) => (
-            <Link key={p} className={link} href={`/products?pet=${p}`}>{p[0].toUpperCase() + p.slice(1)}s</Link>
+          {([["dog", "Dogs"], ["cat", "Cats"], ["bird", "Birds"], ["fish", "Fish"]] as const).map(([p, label]) => (
+            <Link key={p} className={link} href={`/products?pet=${p}`}>{label}</Link>
           ))}
           <Link className={link} href="/products">All products</Link>
         </nav>
