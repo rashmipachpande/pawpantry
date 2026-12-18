@@ -74,7 +74,7 @@ parse("reg-e2e.txt", "Browser e2e (scripts/e2e.mjs)")
 parse("reg-extra.txt", "Redesign regression (scripts/regression-extra.mjs)")
 parse("reg-live.txt", "Server-action script (scripts/live-test.cjs)")
 
-out = pathlib.Path("docs/regression-test-results.csv")
+out = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else "docs/regression-test-results.csv")
 with out.open("w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["ID", "Suite", "Area", "Brief reference", "Test case", "Type", "Result", "Run date", "Environment"])
